@@ -9,8 +9,8 @@ It is based on ESP32 and supports Smart Plug (Shelly and Tasmota Plugs) for cont
 
 It is connected till Brewfather and hence you only need to enter wifi details once in the logger and it will continuously send data till Brewfather. For the temperature control side, it take the set temperature point from Brewfather if credentials is entered.
 
-![image](<img width="3520" height="3200" alt="image" src="https://github.com/user-attachments/assets/87b38185-8648-4d2c-9a63-a3bac49836ff" />
-)
+<img width="3520" height="3200" alt="image" src="https://github.com/user-attachments/assets/d8f4ec84-f763-4fbb-8bda-88a69d76c7f1" />
+
 
 
 
