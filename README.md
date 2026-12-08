@@ -1,19 +1,16 @@
-![image](https://github.com/kbaggen/SPINDELMATE/assets/16992918/388ad537-ae85-4915-b796-6bf36e86f7b2)
+REBUILDING! NOT FINAL!!!!!
 
 
 
 
-<sup><sub></sup></sub><sup><sub>UPDATED on 12 May 2024 - versionM.5.2! __SPINDELMATE USERS should now use iBLOPPER CLOUD as SPINDELMATE is merging with iBLOPPER, hence, SPINDELMATE user should set sensitivity under settings to "0" to turn blops detection off.__</sup></sub><sup><sub>
+FermentCUBE by iBLOPPER (SPINDELMATE) is a fermentation logger capturing the TILT hydrometer or RAPT PILL data of gravity and temperature by Bluetooth or WiFI signal from iSPINDEL. Furthermore, it can log bubbles/min (BPM), temperature from probe and your pressure.
 
-SPINDELMATE CLOUD => iBOPPER CLOUD ~ https://bubble-logger.com/M5/login.php </sup></sub>
+It is based on ESP32 and supports Smart Plug (Shelly and Tasmota Plugs) for controlling a fridge or heater and hence secondly acts as a temperature controller. These plugs is controlled over local network by HTTP commands.
 
+It is connected till Brewfather and hence you only need to enter wifi details once in the logger and it will continuously send data till Brewfather. For the temperature control side, it take the set temperature point from Brewfather if credentials is entered.
 
-SPINDELMATE is a fermentation logger capturing the TILT hydrometer or RAPT PILL data of gravity and temperature by Bluetooth or WiFI signal from iSPINDEL. Furthermore, it is a cloud service allowing to easily uploading your data.
-
-It is based on ESP32 DevKit1 and supports Smart Plug (Shelly and Tasmota Plugs) for controlling a fridge or heater and hence secondly acts as a temperature controller. These plugs is controlled over local network by HTTP commands.
-
-All data and controlling is done at SPINDELMATE CLOUD and hence you only need to enter wifi details once in the logger.
-![image](https://github.com/kbaggen/SPINDELMATE/assets/16992918/c766ef36-d9d2-42fc-97f5-2b85bfd3702b)
+![image](<img width="3520" height="3200" alt="image" src="https://github.com/user-attachments/assets/87b38185-8648-4d2c-9a63-a3bac49836ff" />
+)
 
 
 
