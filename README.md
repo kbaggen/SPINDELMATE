@@ -13,7 +13,7 @@ iBLOPPER is a fermentation logger. It can log:
 - **Wort temperature** from a DS18B20 probe
 - **Pressure** during fermentation
 
-It runs on M5Stack ATOM boards (ESP32). It can also act as a **temperature controller**: it switches a fridge or heater through a Shelly or Tasmota smart plug, over HTTP on your local network. Other chips can be compiled on request.
+It runs on M5Stack ATOM boards (ESP32). It can also act as a **temperature controller**: it switches a fridge or heater through a Shelly or Tasmota smart plug, over HTTP on your local network. 
 
 The logger sends its data to **Brewfather** (Custom Stream). For temperature control it reads the set temperature from Brewfather and follows your fermentation plan.
 
