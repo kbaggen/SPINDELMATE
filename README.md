@@ -142,8 +142,8 @@ Wire the sensors as shown below. All pins can be changed on the settings page (*
 
 **Wiring notes**
 
-- **Pressure sensor:** it needs 5 V and intend to be used with the port only. The signal going into the ATOM must stay at or below 3.3 V. and hence should not exceed 35 PSI for a 55 PSI sensor.
-- **Sound sensor: Use the small potentiometer on the module to set the sensitivity. Turn it up until the LED blinks on a real bubble, and no further.
+- **Pressure sensor: it needs 5 V and intend to be used with the port only. The signal going into the ATOM must stay at or below 3.3 V. and hence should not exceed 35 PSI for a 55 PSI sensor.
+- **Sound sensor: Use the small potentiometer on the module to set the sensitivity. Turn it up until the LED blinks on a real bubble and someho ollows your bubbling rate, and no further. If ghost bubbles is seen try remove with sound filter in settings.
 - **Temperature probe:** a 4.7 kΩ resistor between data and 3V3. The extra GND and 3V3 pins give the probe its power from pins next to its data pin.
 - **ATOM Matrix / ATOM Lite:** the pressure sensor must be on G32 or G33. G26 can't be used, because analog reading does not work there while WiFi is on.
 
