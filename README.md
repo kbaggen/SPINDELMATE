@@ -119,7 +119,6 @@ At the bottom, **Change Wi-Fi** forgets the saved Wi-Fi and restarts into the se
 
 Wire the sensors as shown below. All pins can be changed on the settings page (**Pins**), and each sensor can be set to **Not used**.
 
-<img width="2480" height="1648" alt="Default pins" src="https://github.com/user-attachments/assets/e77bd7f5-d0b4-4c1d-a21d-14c10a3d73bd" />
 
 | Function | ATOM S3 | ATOM S3 Lite | ATOM Matrix | ATOM Lite |
 |---|---|---|---|---|
