@@ -16,13 +16,13 @@ iBLOPPER system overview<img width="2560" height="2327" alt="image" src="https:/
 
 
 ### Parts needed
-An ESP32 DevKit1 or M5stack ATOM S3 LCD or M5stack ATOM S3 Lite, a usb cord and a TickTax box to hold it all if using ESP32, and ensure some moisture protection. If you wish to use the TempControl function you will need Plug from Tasmota or Shelly.
+An M5stack ATOM S3 Lite, and a sound sensor for bubbles/min including considering our 3d print able box. If you wish to use the TempControl function you will need a Plug from Tasmota or Shelly. 
 
 ### Installing and Download
-Please download .exe. install programs for M.5.0 version under relase (see right sidebar):
-> 1. Install CP210x USB to UART Bridge VCP Drivers (https://www.silabs.com/developers/usb-to-uart-bridge-vcp-drivers) so you PC can find and see the ESP32. OR for M5stack S3 ATOM chips  Windows D2XX (https://ftdichip.com/drivers/d2xx-drivers/) drivers if needed.
+Please download the (.exe) install file under relase (see right sidebar):
+> 1. Install USB Bridge Drivers so you PC can find and see M5stack S3 ATOM chips - Windows D2XX (https://ftdichip.com/drivers/d2xx-drivers/) drivers if needed.
 
-> 2.Download the SPINDELMATE/iBLOPPER MATE installer at releases for either ESP32 DEVKIT1 or M5stack S3 ATom LCD or LITE
+> 2.Download the FermentCUBE installer at releases for M5stack S3 ATom LITE (also coving LCD versions or vibration detection even now at EOL).
 
 > 3. Select the USB PORT.
 
