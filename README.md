@@ -103,7 +103,7 @@ Change the values and press **Save and restart** at the bottom. The logger resta
 
 | Section | What you set |
 |---|---|
-| **General Settings** | **Activity sensor:** the gyro sensitivity (lower counts more bubbles, higher fewer), or 1000 for the sound sensor, or 0 for off. **Time to run, min:** how long each bubble count runs before sending. **Sound filter, microseconds:** ignores very short sound spikes, use 50-250. **Temperature unit** and **bubble colour** (yellow, red, green or blue). The AtomS3 also has **display rotation**. |
+| **General Settings** | **Activity sensor:** the gyro sensitivity (use 2-5, lower counts more bubbles, higher fewer), or 1000 for the sound sensor, or 0 for off. **Time to run, min:** how long each bubble count runs before sending. **Sound filter, microseconds:** ignores very short sound spikes, use 50-250. **Temperature unit** and **bubble colour** (yellow, red, green or blue). The AtomS3 also has **display rotation**. |
 | **Brewfather** | The Custom Stream link where bubbles and temperature are sent. Your user ID and an API key with the `batches.read` scope, used to read the set temperature. |
 | **eHydrometer repeating** | **0** is the logger alone (own probe, bubbles, pressure). Set the Tilt colour (1 to 8), the RAPT Pill MAC address (or 100 if you have one), or the iSPINDEL chip ID to forward gravity and temperature too. A **polynomial** corrects the gravity, for example `1*sg+0.003` adds 3 points. Some iSPINDEL needs `1000*sg+0.003` depending on decimal or not when creating polynomial. |
 | **Pressure sensor** | **Baseline volt** (the voltage at zero pressure) and **PSI factor**. PSI sensor should be a 55 PSI sensor. se homepage.|
@@ -186,3 +186,9 @@ Proven to work:
 Likely to work, from the specification and API: various other Tasmota plugs.
 
 More at the wiki: [Temperature control by WiFi smart plug](https://github.com/kbaggen/SPINDELMATE/wiki/Temperature-Control-by-WiFI-Smart-Plug).
+
+
+
+## Screenshot of the GUI
+
+<img width="1120" height="7464" alt="image" src="https://github.com/user-attachments/assets/7c792cde-f23d-46ad-82e4-6554d831bbeb" />
