@@ -8,8 +8,8 @@ FermentCUBE by iBLOPPER (SPINDELMATE) is a fermentation logger capturing the TIL
 It is based on ESP32 and supports Smart Plug (Shelly and Tasmota Plugs) for controlling a fridge or heater and hence secondly acts as a temperature controller. These plugs is controlled over local network by HTTP commands.
 
 It is connected till Brewfather and hence you only need to enter wifi details once in the logger and it will continuously send data till Brewfather. For the temperature control side, it take the set temperature point from Brewfather if credentials is entered.
+<img width="3520" height="3200" alt="image" src="https://github.com/user-attachments/assets/312777a5-4517-40e9-8b52-012c0987a007" />
 
-iBLOPPER system overview<img width="2560" height="2327" alt="image" src="https://github.com/user-attachments/assets/342a6ea7-297b-483b-9b23-5e2d732e9a70" />
 
 
 
