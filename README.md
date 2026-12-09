@@ -46,7 +46,7 @@ Gravity (red) and temperature (blue) from the hydrometer, and bubbles per minute
 | Board | Chip | Built-in IMU | Bubble detection |
 |---|---|---|---|
 | M5Stack ATOM S3 Lite | ESP32-S3 | none | sound |
-| M5Stack ATOM S3 (LCD) | ESP32-S3 | yes | vibration (gyro) or sound |
+| M5Stack ATOM S3 LCD (EOL) | ESP32-S3 | yes | vibration (gyro) or sound |
 | M5Stack ATOM Matrix | ESP32 | yes | vibration (gyro) or sound |
 | M5Stack ATOM Lite | ESP32 | none | sound |
 
