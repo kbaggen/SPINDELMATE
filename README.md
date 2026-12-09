@@ -10,7 +10,8 @@ It is based on mainy M5stack ESP32 ATOM chips and supports Smart Plug (Shelly an
 It is connected till Brewfather as it CLOUD and for the temperature control side, it reads the set temperature point from Brewfather and follow your fermentation plan.
 
 
-<img width="3520" height="3200" alt="image" src="https://github.com/user-attachments/assets/312777a5-4517-40e9-8b52-012c0987a007" />
+<img width="3520" height="3200" alt="image" src="https://github.com/user-attachments/assets/43d6f6f1-5331-4a9c-a471-f96c0f1dd535" />
+
 
 
 
@@ -71,7 +72,9 @@ Please Read More at Wiki --> https://github.com/kbaggen/SPINDELMATE/wiki/Tempera
 
 
 
-# Some further screenshots 
+# Pins to use of the ATOMs:
+
+
 
 
 
