@@ -3,11 +3,13 @@ REBUILDING! NOT FINAL!!!!!
 
 
 
-FermentCUBE by iBLOPPER (SPINDELMATE) is a fermentation logger capturing the TILT hydrometer or RAPT PILL data of gravity and temperature by Bluetooth or WiFI signal from iSPINDEL. Furthermore, it can log bubbles/min (BPM), temperature from probe and your pressure.
+iBLOPPER - iot FermentCUBE for Brewfather (formely alos known as SPINDELMATE) is a fermentation logger capturing the TILT hydrometer, RAPT PILL data of gravity and temperature by Bluetooth or WiFI signal from iSPINDEL. Furthermore, it can log bubbles/min (BPM) by sound or vibration, temperature from probe or the pressure during fermentation.
 
-It is based on ESP32 and supports Smart Plug (Shelly and Tasmota Plugs) for controlling a fridge or heater and hence secondly acts as a temperature controller. These plugs is controlled over local network by HTTP commands.
+It is based on mainy M5stack ESP32 ATOM chips and supports Smart Plug (Shelly and Tasmota Plugs) for controlling a fridge or heater and hence secondly acts as a temperature controller. These plugs is controlled over local network by HTTP commands. Other, cihps might be compiled based on requests.
 
-It is connected till Brewfather and hence you only need to enter wifi details once in the logger and it will continuously send data till Brewfather. For the temperature control side, it take the set temperature point from Brewfather if credentials is entered.
+It is connected till Brewfather as it CLOUD and for the temperature control side, it reads the set temperature point from Brewfather and follow your fermentation plan.
+
+
 <img width="3520" height="3200" alt="image" src="https://github.com/user-attachments/assets/312777a5-4517-40e9-8b52-012c0987a007" />
 
 
@@ -16,13 +18,13 @@ It is connected till Brewfather and hence you only need to enter wifi details on
 
 
 ### Parts needed
-An M5stack ATOM S3 Lite, and a sound sensor for bubbles/min including considering our 3d print able box. If you wish to use the TempControl function you will need a Plug from Tasmota or Shelly. 
+An M5stack ATOM S3 Lite, and a sound sensor for bubbles/min. A 3d printable box is aslo present. If you wish to use the Temperature Control function you will need a SmartPlug from Tasmota or Shelly. 
 
 ### Installing and Download
 Please download the (.exe) install file under relase (see right sidebar):
-> 1. Install USB Bridge Drivers so you PC can find and see M5stack S3 ATOM chips - Windows D2XX (https://ftdichip.com/drivers/d2xx-drivers/) drivers if needed.
+> 1. Install USB Bridge Drivers on your PC.
 
-> 2.Download the FermentCUBE installer at releases for M5stack S3 ATom LITE (also coving LCD versions or vibration detection even now at EOL).
+> 2.Download the iBLOPPER FermentCUBE installer at releases for M5stack S3 Atom (coving LITE, but also coving LCD/vibration versions by inbuild IMU).
 
 > 3. Select the USB PORT.
 
