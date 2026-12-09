@@ -1,7 +1,6 @@
 > **REBUILDING! NOT FINAL!**
 
-# iBLOPPER – iot FermentCUBE for Brewfather [![Donate](https://img.shields.io/badge/Donate-PayPal-green.svg)](klaus_bagge_nielsen@hotmail.com)
-
+# iBLOPPER – iot FermentCUBE for Brewfather
 *(formerly also known as SPINDELMATE)*
 
 
