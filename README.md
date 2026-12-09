@@ -19,7 +19,7 @@ It is connected till Brewfather as it CLOUD and for the temperature control side
 
 
 ### Parts needed
-An M5stack ATOM S3 Lite, and a sound sensor for bubbles/min. A 3d printable box is aslo present. If you wish to use the Temperature Control function you will need a SmartPlug from Tasmota or Shelly. 
+An M5stack ATOM S3 Lite, and a sound sensor for bubbles/min and a ds18b20 temperature shield kit. Print either of the 2 3d printable boxes (or go along without).. If you wish to use the Temperature Control function you will need a SmartPlug from Tasmota or Shelly. 
 
 ### Installing and Download
 Please download the (.exe) install file under relase (see right sidebar):
@@ -73,6 +73,8 @@ Please Read More at Wiki --> https://github.com/kbaggen/SPINDELMATE/wiki/Tempera
 
 
 # Pins to use of the ATOMs:
+
+<img width="2480" height="1648" alt="image" src="https://github.com/user-attachments/assets/e77bd7f5-d0b4-4c1d-a21d-14c10a3d73bd" />
 
 
 
