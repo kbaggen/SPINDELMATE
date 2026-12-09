@@ -5,7 +5,7 @@
 *(formerly also known as SPINDELMATE)*
 
 
-
+[![paypal](https://www.paypalobjects.com/en_US/i/btn/btn_donateCC_LG.gif)](YOUR_EMAIL_CODE)
 iBLOPPER is a fermentation logger. It can log:
 
 - **Gravity and temperature** from a **TILT** hydrometer or a **RAPT Pill** (Bluetooth), or from an **iSPINDEL** (WiFi)
