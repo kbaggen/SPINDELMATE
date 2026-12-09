@@ -4,7 +4,7 @@
 
 *(formerly also known as SPINDELMATE)*
 
-<img width="3520" height="3200" alt="iBLOPPER FermentCUBE" src="https://github.com/user-attachments/assets/43d6f6f1-5331-4a9c-a471-f96c0f1dd535" />
+
 
 iBLOPPER is a fermentation logger. It can log:
 
@@ -17,11 +17,16 @@ It runs on M5Stack ATOM boards (ESP32). It can also act as a **temperature contr
 
 The logger sends its data to **Brewfather** (Custom Stream). For temperature control it reads the set temperature from Brewfather and follows your fermentation plan.
 
+<img width="3520" height="3200" alt="iBLOPPER FermentCUBE" src="https://github.com/user-attachments/assets/43d6f6f1-5331-4a9c-a471-f96c0f1dd535" />
+
+
+
 ## Example: a fermentation logged by iBLOPPER
 
 Gravity (red) and temperature (blue) from the hydrometer, and bubbles per minute (green) from the logger, in Brewfather.
 
-![Fermentation in Brewfather](brewfather-example.png)
+<img width="1384" height="804" alt="image" src="https://github.com/user-attachments/assets/2e080b4a-db70-44b4-8f0a-102be2975bc1" />
+
 
 [See the live batch in Brewfather](https://share.brewfather.app/rhadnVuxhFxjFZ)
 
