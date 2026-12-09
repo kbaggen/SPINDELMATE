@@ -52,7 +52,7 @@ Gravity (red) and temperature (blue) from the hydrometer, and bubbles per minute
 
 The two boards of each family run the same firmware. It detects the built-in IMU at startup and picks its defaults from that. Builds for the "ESP32 DevKit V1" are legacy and unsupported.
 
-> The ATOM Matrix / ATOM Lite build is new and has not been tested on hardware yet.
+> The ATOM Matrix / ATOM Lite build is new and has not been tested on hardware yet. Notice: the S3R CD version is also supported.
 
 ## Installing
 
