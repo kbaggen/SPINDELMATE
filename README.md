@@ -47,7 +47,7 @@ Gravity (red) and temperature (blue) from the hydrometer, and bubbles per minute
 |---|---|---|---|
 | M5Stack ATOM S3 Lite | ESP32-S3 | none | sound |
 | M5Stack ATOM S3R LCD | ESP32-S3 | yes | vibration (gyro) or sound |
-
+| ??? M5Stack Sticks S3 based ???| ESP32-S3 | yes | vibration (gyro) or sound |
 
 The two boards of each family run the same firmware. It detects the build at startup where or not IMU is present and picks its defaults from that. Builds for the "ESP32 DevKit V1" are legacy and unsupported, and included for a few older users.
 
