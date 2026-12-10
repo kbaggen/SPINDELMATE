@@ -71,7 +71,8 @@ Download the installer (`.exe`) from **Releases** (right sidebar):
 > **Notice:** the ESP32 must be in boot-loader mode while uploading.
 > - **M5Stack ATOM:** hold the button on the side for 2 seconds, until the LED lights green. Then press **Burn**.
 
-<img width="208" height="304" alt="image" src="https://github.com/user-attachments/assets/60ce422e-36a9-4c19-895e-7444f17dd5bf" />
+<img width="208" height="304" alt="image" src="https://github.com/user-attachments/assets/962f85b2-e1f4-4aa0-923b-defa383847f4" />
+
 
 
 ## First setup
