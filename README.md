@@ -63,13 +63,12 @@ The two boards of each family run the same firmware. It detects the build at sta
 
 Download the installer (`.exe`) from **Releases** (right sidebar):
 
-1. Install the USB bridge drivers on your PC. https://docs.m5stack.com/en/download
+1. Install the USB bridge drivers on your PC (https://docs.m5stack.com/en/download).
 2. Download the FermentCUBE installer for your board from Releases.
 3. Select the USB port.
 4. Install by pressing **Burn**.
 
 > **Notice:** the ESP32 must be in boot-loader mode while uploading.
-> - **Generic ESP32:** hold the **BOOT** button when the upload starts, until it shows "Chip Info".
 > - **M5Stack ATOM:** hold the button on the side for 2 seconds, until the LED lights green. Then press **Burn**.
 
 ![Boot mode](https://github.com/kbaggen/SPINDELMATE/assets/16992918/ca3f72af-b10e-4091-aacd-0d1e9eca51bc)
