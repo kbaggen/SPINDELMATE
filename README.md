@@ -84,7 +84,7 @@ Download the installer (`.exe`) from **Releases** (right sidebar):
 
 Open **http://fermentcube.local** (or the logger's IP address). The page asks for a login. The default is **admin / change_me**. Change it under *Web page login* at the bottom of the settings.
 
-The page has two parts: an **overview** of what the logger is doing now, and the **settings** below it. Add a screenshot of your own page here.
+The page has two parts: an **overview** of what the logger is doing now, and the **settings** below it. 
 
 ### Overview
 
