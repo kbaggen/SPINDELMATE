@@ -15,7 +15,9 @@ It runs on M5Stack ATOM boards (ESP32). It can also act as a **temperature contr
 
 The logger sends its data to **Brewfather** (Custom Stream). For temperature control it reads the set temperature from Brewfather and follows your fermentation plan.
 
-<img width="3520" height="3200" alt="iBLOPPER FermentCUBE" src="https://github.com/user-attachments/assets/43d6f6f1-5331-4a9c-a471-f96c0f1dd535" />
+
+
+
 
 
 
@@ -51,6 +53,11 @@ Gravity (red) and temperature (blue) from the hydrometer, and bubbles per minute
 The two boards of each family run the same firmware. It detects the build at startup where or not IMU is present and picks its defaults from that. Builds for the "ESP32 DevKit V1" are legacy and unsupported, and included for a few older users.
 
 > The ATOM Matrix / ATOM Lite build is new and has not been tested on hardware yet. Notice: the S3R LCD version is also supported, even both LCDs version is marked EOL (end of life) as Septmber 2026. The M5stack Sticks is assumed to work as they also ESP32-S3 chip, but will need a custom pin mapping different till below. 
+
+
+<img width="3520" height="3200" alt="image" src="https://github.com/user-attachments/assets/e9daea71-60b7-426b-bdf7-85d87341449a" />
+
+
 
 ## Installing
 
