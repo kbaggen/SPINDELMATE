@@ -196,4 +196,5 @@ More at the wiki: [Temperature control by WiFi smart plug](https://github.com/kb
 
 ## Screenshot of the GUI
 
-<img width="1120" height="7464" alt="image" src="https://github.com/user-attachments/assets/7c792cde-f23d-46ad-82e4-6554d831bbeb" />
+<img width="1120" height="7464" alt="image" src="https://github.com/user-attachments/assets/3e6e78b7-e5eb-49a6-97a5-8c282cc487b5" />
+
