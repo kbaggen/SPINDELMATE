@@ -1,10 +1,10 @@
 > **REBUILDING! NOT FINAL!**
 
-# iBLOPPER – iot FermentCUBE for Brewfather
-*(formerly also known as SPINDELMATE)*
+# FermentCUBE – iot hub for Brewfather
+*(formerly also known as SPINDELMATE and iBLOPPER)*
 
 
-iBLOPPER is a fermentation logger. It can log:
+FermentCUBE is a fermentation logger. It can log:
 
 - **Gravity and temperature** from a **TILT** hydrometer or a **RAPT Pill** (Bluetooth), or from an **iSPINDEL** (WiFi)
 - **Bubbles per minute (BPM)**, by sound or by vibration
@@ -21,7 +21,7 @@ The logger sends its data to **Brewfather** (Custom Stream). For temperature con
 
 
 
-## Example: a fermentation logged by iBLOPPER
+## Example: a fermentation logged by FermentCUBE
 
 Gravity (red) and temperature (blue) from the hydrometer, and bubbles per minute (green) from the logger, in Brewfather.
 
@@ -64,7 +64,7 @@ The two boards of each family run the same firmware. It detects the build at sta
 Download the installer (`.exe`) from **Releases** (right sidebar):
 
 1. Install the USB bridge drivers on your PC.
-2. Download the iBLOPPER FermentCUBE installer for your board from Releases.
+2. Download the FermentCUBE installer for your board from Releases.
 3. Select the USB port.
 4. Install by pressing **Burn**.
 
