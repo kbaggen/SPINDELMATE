@@ -163,7 +163,7 @@ Wire the sensors as shown below. All pins can be changed on the settings page (*
 
 A RAPT Pill can be set to send every minute. A TILT sends every 10 seconds, so it is covered with any cycle time.
 
-**Bubbles:** with a sound sensor, a bubble is counted when the sensor pin goes low. The setting **Sound filter, microseconds** ignores very short spikes: 0 turns it off, 100 is 0.1 ms and 1000 is 1 ms. With the built-in IMU, the logger counts vibration instead.
+**Bubbles:** with a sound sensor, a bubble is counted when the sensor pin goes low. Use the potentimeter to celibate it. The setting **Sound filter, microseconds** ignores very short spikes: 0 turns it off, use between 50-250 (100 is 0.1 ms and 1000 is 1 ms). With the built-in IMU, the logger counts vibration instead and should use a setting between 2-5 (2.66 seems best).
 
 **iSPINDEL:** as soon as the logger detects an iSPINDEL, it stops scanning for TILT and RAPT Pill. You must enter the iSPINDEL **Chip ID** on the settings page. Make the iSPINDEL send to the access point of the logger (`ispindel AP xxxxx`, IP `192.168.4.1`) with these settings:
 
