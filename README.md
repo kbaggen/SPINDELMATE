@@ -47,15 +47,14 @@ Gravity (red) and temperature (blue) from the hydrometer, and bubbles per minute
 |---|---|---|---|
 | M5Stack ATOM S3 Lite | ESP32-S3 | none | sound |
 | M5Stack ATOM S3 LCD (EOL) | ESP32-S3 | yes | vibration (gyro) or sound |
-| M5Stack ATOM Matrix | ESP32 | yes | vibration (gyro) or sound |
-| M5Stack ATOM Lite | ESP32 | none | sound |
+
 
 The two boards of each family run the same firmware. It detects the build at startup where or not IMU is present and picks its defaults from that. Builds for the "ESP32 DevKit V1" are legacy and unsupported, and included for a few older users.
 
-> The ATOM Matrix / ATOM Lite build is new and has not been tested on hardware yet. Notice: the S3R LCD version is also supported, even both LCDs version is marked EOL (end of life) as Septmber 2026. The M5stack Sticks is assumed to work as they also ESP32-S3 chip, but will need a custom pin mapping different till below. 
+> The M5stack Sticks is assumed to work as they also ESP32-S3 chip, but will need a custom pin mapping different till below. 
 
 
-<img width="3520" height="3200" alt="image" src="https://github.com/user-attachments/assets/e9daea71-60b7-426b-bdf7-85d87341449a" />
+<img width="3520" height="3200" alt="image" src="https://github.com/user-attachments/assets/f978ab9a-67bc-4cae-b873-94e4a9b72f8d" />
 
 
 
@@ -125,17 +124,16 @@ At the bottom, **Change Wi-Fi** forgets the saved Wi-Fi and restarts into the se
 
 Wire the sensors as shown below. All pins can be changed on the settings page (**Pins**), and each sensor can be set to **Not used**.
 
-
-| Function | ATOM S3 | ATOM S3 Lite | ATOM Matrix | ATOM Lite |
-|---|---|---|---|---|
-| Sound sensor (bubble) | Gyro (vibration) | **G39** | Gyro (vibration) | **G21** |
-| Pressure sensor (analog) | **G2** | **G2** | **G32** | **G32** |
-| Temp probe data | **G7** | **G7** | **G23** | **G23** |
-| Extra GND pin | **G5** (for temp) | **G5** (for temp) | **G22** (for temp) | **G22** (for temp) |
-| Extra GND pin 2 | Not used | **G38** (for sound) | Not used | **G25** (for sound) |
-| Extra 3V3 pin | **G6** (for temp) | **G6** (for temp) | **G19** (for temp) | **G19** (for temp) |
-| Built-in IMU | yes (G38, G39) | none | yes (G21, G25) | none |
-| Bubble indicator | LCD circle | RGB LED | 5×5 LED matrix (G27) | one LED (G27) |
+| Function | ATOM S3 | ATOM S3 Lite |
+|---|---|---|
+| Sound sensor (bubble) | Gyro (vibration) | **G39** |
+| Pressure sensor (analog) | **G2** | **G2** |
+| Temp probe data | **G7** | **G7** |
+| Extra GND pin | **G5** (for temp) | **G5** (for temp) |
+| Extra GND pin 2 | Not used | **G38** (for sound) |
+| Extra 3V3 pin | **G6** (for temp) | **G6** (for temp) |
+| Built-in IMU | yes (G38, G39) | none |
+| Bubble indicator | LCD circle | RGB LED |
 
 **Which pins you can choose on the settings page**
 
@@ -143,9 +141,6 @@ Wire the sensors as shown below. All pins can be changed on the settings page (*
 |---|---|---|
 | ATOM S3 | G0 to G10 | G1 to G10 |
 | ATOM S3 Lite | G0 to G10, plus G38 and G39 | G1 to G10 |
-| ATOM Matrix | G19, G22, G23, G26, G32, G33 | G32 or G33 |
-| ATOM Lite | G19, G21, G22, G23, G25, G26, G32, G33 | G32 or G33 |
-
 **Wiring notes**
 
 - Pressure sensor: it needs 5 V and intend to be used with the port only. The signal going into the ATOM must stay at or below 3.3 V. and hence should not exceed 35 PSI for a 55 PSI sensor.
