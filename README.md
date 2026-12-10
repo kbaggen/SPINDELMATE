@@ -7,7 +7,7 @@
 FermentCUBE is a fermentation logger there integrate fully with Brewfather. The logger sends its data to **Brewfather** (Custom Stream). For temperature control it reads the set temperature from Brewfather and follows your fermentation plan. It hence act as a **temperature controller**: it switches a fridge or heater through a Shelly or Tasmota smart plug, over HTTP on your local network. 
 
 
-[![Video Title](https://img.youtube.com/vi/v=G6xbQDmFyWk)/0.jpg)](https://www.youtube.com/watch?v=G6xbQDmFyWk)
+[![FermentCUBE video](https://img.youtube.com/vi/G6xbQDmFyWk/maxresdefault.jpg)](https://www.youtube.com/watch?v=G6xbQDmFyWk)
 
 It can log:
 
