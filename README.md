@@ -13,7 +13,7 @@ It can log:
 - **Wort temperature** from a DS18B20 probe
 - **Pressure** during fermentation
 
-It runs on M5Stack ATOM boards (ESP32 and ESP32 S3). 
+It runs on M5Stack ATOM boards (ESP32 S3). 
 
 
 
@@ -53,8 +53,8 @@ The two boards of each family run the same firmware. It detects the build at sta
 
 > The M5stack Sticks is assumed to work as they also ESP32-S3 chip, but will need a custom pin mapping different till below. 
 
+<img width="3520" height="3200" alt="image" src="https://github.com/user-attachments/assets/8a03d223-a074-4c13-a04d-948c1d951ee6" />
 
-<img width="3520" height="3200" alt="image" src="https://github.com/user-attachments/assets/f978ab9a-67bc-4cae-b873-94e4a9b72f8d" />
 
 
 
