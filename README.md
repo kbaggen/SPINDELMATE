@@ -2,7 +2,7 @@
 # FermentCUBE – iot hub for Brewfather
 *(formerly also known as SPINDELMATE and iBLOPPER)*
 
-[![Buy me a coffee](https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png)](https://www.buymeacoffee.com/kbaggen)
+<a href="https://www.buymeacoffee.com/kbaggen"><img src="https://img.buymeacoffee.com/button-api/?text=Buy%20me%20a%20Beer!&emoji=%F0%9F%8D%BA&slug=kbaggen&button_colour=FFDD00&font_colour=000000&font_family=Cookie&outline_colour=000000&coffee_colour=ffffff" alt="Buy me a Beer!" height="32"></a>
 
 FermentCUBE is a fermentation logger there integrate fully with Brewfather. The logger sends its data to **Brewfather** (Custom Stream). For temperature control it reads the set temperature from Brewfather and follows your fermentation plan. It hence act as a **temperature controller**: it switches a fridge or heater through a Shelly or Tasmota smart plug, over HTTP on your local network. 
 
