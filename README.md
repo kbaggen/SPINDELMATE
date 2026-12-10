@@ -141,6 +141,8 @@ Wire the sensors as shown below. All pins can be changed on the settings page (*
 |---|---|---|
 | ATOM S3 | G0 to G10 | G1 to G10 |
 | ATOM S3 Lite | G0 to G10, plus G38 and G39 | G1 to G10 |
+
+
 **Wiring notes**
 
 - Pressure sensor: it needs 5 V and intend to be used with the port only. The signal going into the ATOM must stay at or below 3.3 V. and hence should not exceed 35 PSI for a 55 PSI sensor.
