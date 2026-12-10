@@ -63,7 +63,7 @@ The two boards of each family run the same firmware. It detects the build at sta
 
 Download the installer (`.exe`) from **Releases** (right sidebar):
 
-1. Install the USB bridge drivers on your PC.
+1. Install the USB bridge drivers on your PC. https://docs.m5stack.com/en/download
 2. Download the FermentCUBE installer for your board from Releases.
 3. Select the USB port.
 4. Install by pressing **Burn**.
