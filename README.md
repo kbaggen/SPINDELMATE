@@ -4,7 +4,9 @@
 *(formerly also known as SPINDELMATE and iBLOPPER)*
 
 
-FermentCUBE is a fermentation logger. It can log:
+FermentCUBE is a fermentation logger there integrate fully with Brewfather. The logger sends its data to **Brewfather** (Custom Stream). For temperature control it reads the set temperature from Brewfather and follows your fermentation plan.
+
+It can log:
 
 - **Gravity and temperature** from a **TILT** hydrometer or a **RAPT Pill** (Bluetooth), or from an **iSPINDEL** (WiFi)
 - **Bubbles per minute (BPM)**, by sound or by vibration
@@ -12,8 +14,6 @@ FermentCUBE is a fermentation logger. It can log:
 - **Pressure** during fermentation
 
 It runs on M5Stack ATOM boards (ESP32). It can also act as a **temperature controller**: it switches a fridge or heater through a Shelly or Tasmota smart plug, over HTTP on your local network. 
-
-The logger sends its data to **Brewfather** (Custom Stream). For temperature control it reads the set temperature from Brewfather and follows your fermentation plan.
 
 
 
