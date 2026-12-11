@@ -3,22 +3,21 @@
 
 *(formerly also known as SPINDELMATE and iBLOPPER)*
 
+<a href="https://www.youtube.com/watch?v=G6xbQDmFyWk"><img src="images/fermentcube-vibration.gif" width="360" align="left" alt="FermentCUBE – watch the video on YouTube"></a>
 
-
-[![FermentCUBE video](https://img.youtube.com/vi/G6xbQDmFyWk/maxresdefault.jpg)](https://www.youtube.com/watch?v=G6xbQDmFyWk)
-
-
-FermentCUBE is a fermentation logger there integrate fully with Brewfather. The logger sends its data to **Brewfather** (Custom Stream). For temperature control it reads the set temperature from Brewfather and follows your fermentation plan. It hence act as a **temperature controller**: it switches a fridge or heater through a Shelly or Tasmota smart plug, over HTTP on your local network. 
-
+**FermentCUBE** is a fermentation logger that integrates fully with Brewfather. The logger sends its data to Brewfather (Custom Stream).
+For temperature control, it reads the set temperature from Brewfather and follows your fermentation plan. It also acts as a temperature controller: it switches a fridge or heater through a Shelly or Tasmota smart plug, over HTTP on your local network.
 
 It can log:
 
-- **Gravity and temperature** from a **TILT** hydrometer or a **RAPT Pill** (Bluetooth), or from an **iSPINDEL** (WiFi)
-- **Bubbles per minute (BPM)**, by sound or by vibration
-- **Wort temperature** from a DS18B20 probe
-- **Pressure** during fermentation
+* **Gravity and temperature** from a **TILT** hydrometer or a **RAPT Pill** (Bluetooth), or from an **iSPINDEL** (WiFi)
+* **Bubbles per minute (BPM)**, by sound or by vibration
+* **Wort temperature** from a DS18B20 probe
+* **Pressure** during fermentation
 
-It runs on M5Stack ATOM boards (ESP32 S3). 
+It runs on M5Stack ATOM boards (ESP32-S3).
+
+<br clear="left"/>
 
 
 
