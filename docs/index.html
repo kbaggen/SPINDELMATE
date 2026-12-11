@@ -232,7 +232,7 @@
           <tr><td>M5Stack ATOM S3R LCD</td><td>ESP32-S3</td><td>yes</td><td>vibration or sound</td></tr>
           <tr><td>M5Stack Sticks (S3 based)</td><td>ESP32-S3</td><td>yes</td><td>expected to work, needs its own pin mapping</td></tr>
         </table></div>
-        <p class="note" style="margin-top:14px">Older builds (Wemos D1 Mini, ESP32 DevKit V1, M5Stack ATOM Lite 2020 and Matrix) are kept in <a href="https://github.com/kbaggen/FermentCUBE/releases">Releases</a> as legacy and are not supported in the longer run.</p>
+        <p class="note" style="margin-top:14px">Older builds (Wemos D1 Mini, ESP32 DevKit V1, M5Stack ATOM Lite 2020 and Matrix) can still be installed from the <a href="#install">Install</a> section, but are legacy and not supported in the longer run.</p>
       </div>
       <div class="card" style="text-align:center">
         <img src="img/real-logger.jpg" alt="A real FermentCUBE logger on an airlock, showing B:29, T:4.1 and G:1.008" loading="lazy" style="max-height:520px; margin:0 auto">
@@ -267,26 +267,22 @@
 <section id="install">
   <div class="wrap">
     <div class="kicker">Install</div>
-    <h2>Install the firmware</h2>
-    <p class="sub">Use the installer from Releases for the ATOM boards. Legacy boards can be flashed straight from this page.</p>
+    <h2>Install the firmware from your browser</h2>
+    <p class="sub">Plug in the board with a USB data cable, open this page in <b>Chrome or Edge</b> on a computer, and press the button for your board. Nothing to download.</p>
     <div class="grid g2" style="align-items:start">
       <div class="card">
-        <h3>ATOM S3R LCD and ATOM S3 Lite <span class="tag y">recommended</span></h3>
-        <ol class="steps" style="margin-top:16px">
-          <li>Install the USB bridge drivers on your PC from <a href="https://docs.m5stack.com/en/download">M5Stack downloads</a>.</li>
-          <li>Download the FermentCUBE installer (<code>.exe</code>) for your board from <a href="https://github.com/kbaggen/FermentCUBE/releases">Releases</a>.</li>
-          <li>Put the ATOM in boot-loader mode: hold the button on the side for 2 seconds until the LED lights green.</li>
-          <li>Select the USB port and press <b>Burn</b>.</li>
-        </ol>
-        <a class="btn primary" href="https://github.com/kbaggen/FermentCUBE/releases">Go to Releases</a>
-        <div id="webatoms3" hidden>
-          <p style="margin-top:18px"><b>Or install from your browser</b> (Chrome or Edge on a computer):</p>
-          <esp-web-install-button manifest="manifest-atoms3.json"></esp-web-install-button>
-        </div>
+        <h3>M5Stack ATOM S3R LCD and ATOM S3 Lite <span class="tag y">recommended</span></h3>
+        <p>ESP32-S3. The vibration version (S3R LCD, also the S3 LCD) and the sound version (S3 Lite).</p>
+        <esp-web-install-button manifest="manifest-atoms3.json"></esp-web-install-button>
+        <p class="note" style="margin-top:14px">If no port shows up: hold the button on the side of the ATOM for 2 seconds, until the LED lights green, then press Connect again.</p>
       </div>
       <div class="card">
-        <h3>Legacy boards, from your browser <span class="tag">legacy</span></h3>
-        <p>Plug in the board with a USB data cable and press its button. Use Chrome or Edge on a computer.</p>
+        <h3>Other ESP32 boards <span class="tag">legacy</span></h3>
+        <p>Older builds. They work, but are not supported in the longer run.</p>
+        <details>
+          <summary>M5Stack ATOM Lite (2020) and ATOM Matrix</summary>
+          <esp-web-install-button manifest="manifest-atom.json"></esp-web-install-button>
+        </details>
         <details>
           <summary>ESP32 DevKit V1</summary>
           <esp-web-install-button manifest="manifest-devkit.json"></esp-web-install-button>
@@ -294,7 +290,7 @@
           <p class="note" style="margin-top:10px">The pressure reading is unstable on the classic ESP32. The picture lists what helps.</p>
         </details>
         <details>
-          <summary>Wemos D1 Mini</summary>
+          <summary>Wemos D1 Mini (ESP8266)</summary>
           <esp-web-install-button manifest="manifest-d1mini.json"></esp-web-install-button>
           <a href="d1mini-wiring.png" target="_blank" rel="noopener"><img src="d1mini-wiring.png" alt="Wiring diagram for the Wemos D1 Mini with an MPU6050 gyro and a DS18B20 temperature probe" loading="lazy"></a>
           <ul>
@@ -303,15 +299,9 @@
           </ul>
           <p class="note">Vibration only, and no hydrometer support, as the D1 Mini has no Bluetooth.</p>
         </details>
-        <div id="webatom" hidden>
-          <details>
-            <summary>M5Stack ATOM Lite (2020) and Matrix</summary>
-            <esp-web-install-button manifest="manifest-atom.json"></esp-web-install-button>
-          </details>
-        </div>
-        <p class="note" style="margin-top:16px"><b>First install:</b> tick <i>Erase device</i> to clear old settings. For an update, leave it unticked to keep your WiFi and Brewfather settings. If no port shows up, try another cable, or hold the BOOT button while pressing Connect.</p>
       </div>
     </div>
+    <p class="note" style="margin-top:20px"><b>First install:</b> tick <i>Erase device</i> to clear old settings. For an update, leave it unticked to keep your WiFi and Brewfather settings. If no port shows up, try another USB cable (some only charge), or hold the BOOT button while pressing Connect. On Windows you may need the USB driver from <a href="https://docs.m5stack.com/en/download">M5Stack downloads</a>.</p>
   </div>
 </section>
 
@@ -405,7 +395,6 @@
     </div>
     <div>
       <a href="https://github.com/kbaggen/FermentCUBE">GitHub</a> ·
-      <a href="https://github.com/kbaggen/FermentCUBE/releases">Releases</a> ·
       <a href="https://github.com/kbaggen/FermentCUBE/wiki">Wiki</a> ·
       <a href="https://www.youtube.com/watch?v=G6xbQDmFyWk">YouTube</a>
     </div>
@@ -414,10 +403,6 @@
 </footer>
 
 <script>
-  // Show browser install buttons for the ATOM boards only when their firmware file is in docs/firmware/
-  for (const [id, file] of [['webatoms3', 'firmware/FermentCUBE_atoms3_v1.merged.bin'], ['webatom', 'firmware/FermentCUBE_atom_v1.merged.bin']]) {
-    fetch(file, { method: 'HEAD' }).then(r => { if (r.ok) document.getElementById(id).hidden = false; }).catch(() => {});
-  }
   // Play the YouTube video in place when the poster is clicked
   document.querySelector('#video .poster').addEventListener('click', e => {
     e.preventDefault();
