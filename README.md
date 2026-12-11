@@ -53,7 +53,7 @@ Gravity (red) and temperature (blue) from the hydrometer, and bubbles per minute
 | M5Stack ATOM S3R LCD | ESP32-S3 | yes | vibration (gyro) or sound |
 | ??? M5Stack Sticks S3 based ???| ESP32-S3 | yes | vibration (gyro) or sound |
 
-The two boards of each family run the same firmware. It detects the build at startup where or not IMU is present and picks its defaults from that. Builds for the "ESP32 DevKit V1" are legacy and unsupported, and included for a few older users.
+Other builds is stored in "Releases", but they should be seen as legacy and/or unsupported, and included for a few older users. Currently a Wemos D1 Mini, ESP23 Devkit V1, and a version for "M5stack ESP32 LITE and Matrix" is stored.
 
 > The M5stack Sticks is assumed to work as they also ESP32-S3 chip, but will need a custom pin mapping different till below. 
 
