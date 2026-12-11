@@ -115,6 +115,15 @@
     .bar nav a:not(.gh) { display: none; }
   }
   @media (max-width: 560px) { .g3 { grid-template-columns: 1fr; } }
+
+  .zoomable { all: unset; display: block; position: relative; cursor: zoom-in; border-radius: var(--radius); }
+  .zoomable:focus-visible { outline: 3px solid #f4b400; outline-offset: 3px; }
+  .zoomhint { position: absolute; right: 10px; bottom: 10px; background: rgba(0,0,0,.65); color: #fff; font-size: 13px; padding: 4px 10px; border-radius: 999px; pointer-events: none; opacity: .85; transition: opacity .2s; }
+  .zoomable:hover .zoomhint { opacity: 1; }
+  .lightbox { position: fixed; inset: 0; z-index: 1000; background: rgba(0,0,0,.88); display: flex; align-items: center; justify-content: center; padding: 3vmin; cursor: zoom-out; }
+  .lightbox[hidden] { display: none; }
+  .lightbox video { max-width: 100%; max-height: 100%; width: auto; height: auto; border-radius: 10px; cursor: default; box-shadow: 0 10px 40px rgba(0,0,0,.5); }
+  .lb-close { position: absolute; top: 12px; right: 16px; background: none; border: 0; color: #fff; font-size: 38px; line-height: 1; cursor: pointer; }
 </style>
 </head>
 <body>
@@ -195,8 +204,15 @@
       <p><a class="btn primary" href="https://share.brewfather.app/rhadnVuxhFxjFZ">See the live batch in Brewfather</a></p>
     </div>
     <div>
-      <a href="https://share.brewfather.app/rhadnVuxhFxjFZ"><video class="shot" style="background:#151821;display:block;width:100%;height:auto" src="img/batch131-timelapse.mp4" poster="img/batch131-timelapse.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Timelapse of batch 131: gravity, temperature and bubbles per minute, graph from Brewfather"></video></a>
+      <button type="button" class="zoomable" onclick="openTL()" aria-label="Enlarge the batch 131 timelapse">
+        <video class="shot" style="background:#151821;display:block;width:100%;height:auto" src="img/batch131-timelapse.mp4" poster="img/batch131-timelapse.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
+        <span class="zoomhint">⤢ Click to enlarge</span>
+      </button>
       <p class="note" style="margin-top:8px">Graph from Brewfather, logged with FermentCUBE.</p>
+      <div id="tl-box" class="lightbox" onclick="closeTL(event)" role="dialog" aria-modal="true" aria-label="Batch 131 timelapse" hidden>
+        <button type="button" class="lb-close" onclick="closeTL()" aria-label="Close">×</button>
+        <video id="tl-big" src="img/batch131-timelapse.mp4" poster="img/batch131-timelapse.jpg" muted loop playsinline controls preload="none"></video>
+      </div>
     </div>
   </div>
 </section>
@@ -473,6 +489,11 @@
     ['wheel', 'touchstart', 'mousedown'].forEach(ev => ph.addEventListener(ev, () => { y = 1e9; }, { passive: true }));
     setTimeout(step, 600);
   }, { threshold: .6 }).observe(ph);
+</script>
+<script>
+  function openTL(){var b=document.getElementById('tl-box'),v=document.getElementById('tl-big');b.hidden=false;document.body.style.overflow='hidden';v.currentTime=0;v.play().catch(function(){});b.querySelector('.lb-close').focus();}
+  function closeTL(e){if(e&&e.target.tagName==='VIDEO')return;var b=document.getElementById('tl-box');b.hidden=true;document.getElementById('tl-big').pause();document.body.style.overflow='';}
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!document.getElementById('tl-box').hidden)closeTL();});
 </script>
 </body>
 </html>
