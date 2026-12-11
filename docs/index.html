@@ -1,1 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FermentCUBE installer</title>
+<script type="module" src="https://unpkg.com/esp-web-tools@10.0.1/dist/web/install-button.js?module"></script>
+<style>
+  :root { --bg:#ffffff; --fg:#1c1c1c; --muted:#5f6368; --card:#f4f4f2; --line:#dcdcd6; --link:#0b57d0; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#1b1b1b; --fg:#ececec; --muted:#a0a4a8; --card:#262626; --line:#3a3a3a; --link:#8ab4f8; } }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.5 system-ui,sans-serif; }
+  main { max-width:640px; margin:0 auto; padding:24px 16px 48px; }
+  img { max-width:100%; height:auto; }
+  a { color:var(--link); }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px 16px; margin:14px 0; }
+  .card h3 { margin:0 0 4px; font-size:1.05rem; }
+  .card p { margin:0 0 10px; color:var(--muted); font-size:.92rem; }
+  .note { color:var(--muted); font-size:.9rem; }
+  details { margin:14px 0; }
+  summary { cursor:pointer; font-weight:600; }
+  details img { margin-top:10px; border:1px solid var(--line); border-radius:8px; background:#fff; }
+</style>
+</head>
+<body>
+<main>
+  <img src="fermentcube-logo.png" alt="FermentCUBE - iot hub for Brewfather">
+  <h1>Install FermentCUBE</h1>
+  <p>Plug in your board with a USB data cable, then press the button for your board. Use Chrome or Edge on a computer.</p>
 
+  <div class="card">
+    <h3>ESP32 DevKit V1</h3>
+    <p>Classic ESP32 development board.</p>
+    <esp-web-install-button manifest="manifest-devkit.json"></esp-web-install-button>
+  </div>
+
+  <details>
+    <summary>Wiring: ESP32 DevKit V1 pinout</summary>
+    <a href="devkit-pinout.png" target="_blank" rel="noopener">
+      <img src="devkit-pinout.png" alt="Pinout diagram for the ESP32 DevKit V1 with sound sensor, pressure sensor, temperature probe and MPU6050. The pressure reading is unstable on the classic ESP32.">
+    </a>
+    <p class="note">Click the picture to open it full size. Note that the pressure reading is unstable on the classic ESP32. The picture lists what helps.</p>
+  </details>
+
+  <p class="note"><b>First install:</b> tick <i>Erase device</i> to clear old settings. For an update, leave it unticked to keep your Wi-Fi and Brewfather settings. After the install the board opens a Wi-Fi network called <i>FermentCUBE…</i>. Join it and enter your Wi-Fi details at 192.168.4.1.</p>
+  <p class="note">Version 1.0. If no port shows up, try another cable, or hold the BOOT button while pressing Connect.</p>
+</main>
+</body>
+</html>
