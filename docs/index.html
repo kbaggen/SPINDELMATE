@@ -30,7 +30,7 @@
   .bar { position: sticky; top: 0; z-index: 10; background: #0b0f0e; color: #fff; border-bottom: 3px solid var(--yellow); }
   .bar .wrap { display: flex; align-items: center; gap: 18px; height: 60px; }
   .bar .brand { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font-weight: 800; letter-spacing: -.01em; }
-  .bar .brand img { height: 34px; width: auto; }
+  .bar .brand img { height: 39px; width: auto; }
   .bar nav { display: flex; gap: 4px; margin-left: auto; overflow-x: auto; scrollbar-width: none; }
   .bar nav a { color: #e8ece9; text-decoration: none; font-size: .9rem; padding: 6px 10px; border-radius: 8px; white-space: nowrap; }
   .bar nav a:hover { background: #1f2826; }
@@ -39,7 +39,7 @@
   /* hero */
   .hero { background: #0b0f0e; color: #fff; padding: 56px 0 64px; }
   .hero .wrap { display: grid; grid-template-columns: 1.05fr 1fr; gap: 44px; align-items: center; }
-  .hero h1 { margin: 18px 0 12px; font-size: clamp(2rem, 4.2vw, 3.2rem); line-height: 1.08; letter-spacing: -.02em; }
+  .hero h1 { margin: 10px 0 12px; font-size: clamp(2rem, 4.2vw, 3.2rem); line-height: 1.08; letter-spacing: -.02em; }
   .hero h1 span { color: var(--yellow); }
   .hero p.lead { color: #c9d1ce; font-size: 1.12rem; margin: 0 0 26px; }
   .hero .logo { width: min(420px, 100%); }
@@ -121,7 +121,7 @@
 
 <header class="bar">
   <div class="wrap">
-    <a class="brand" href="#top"><img src="img/fermentcube-logo.png" alt="FermentCUBE"></a>
+    <a class="brand" href="#top"><img src="img/fermentcube-nav.png" alt="FermentCUBE"></a>
     <nav>
       <a href="#features">Features</a>
       <a href="#how">How it works</a>
@@ -139,7 +139,7 @@
 <div class="hero" id="top">
   <div class="wrap">
     <div>
-      <img class="logo" src="img/fermentcube-logo.png" alt="FermentCUBE – iot hub for Brewfather">
+      <div class="kicker" style="margin-top:4px">FermentCUBE · iot hub for Brewfather</div>
       <h1>From bubbles <span>to Brewfather</span></h1>
       <p class="lead">FermentCUBE is a fermentation logger that integrates fully with Brewfather. It counts the bubbles in your airlock, collects gravity and temperature from your hydrometer, and follows your Brewfather fermentation plan by switching a fridge or heater through a WiFi smart plug.</p>
       <div class="btns">
