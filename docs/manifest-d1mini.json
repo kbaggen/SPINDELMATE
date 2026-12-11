@@ -1,0 +1,13 @@
+{
+  "name": "FermentCUBE for Wemos D1 Mini",
+  "version": "1.0",
+  "new_install_prompt_erase": true,
+  "builds": [
+    {
+      "chipFamily": "ESP8266",
+      "parts": [
+        { "path": "firmware/FermentCUBE_d1mini.bin", "offset": 0 }
+      ]
+    }
+  ]
+}
