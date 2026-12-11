@@ -1,0 +1,13 @@
+{
+  "name": "FermentCUBE for ESP32 DevKit",
+  "version": "1.0",
+  "new_install_prompt_erase": true,
+  "builds": [
+    {
+      "chipFamily": "ESP32",
+      "parts": [
+        { "path": "firmware/FermentCUBE_devkit_v1.merged.bin", "offset": 0 }
+      ]
+    }
+  ]
+}
