@@ -38,12 +38,13 @@ Gravity (red) and temperature (blue) from the hydrometer, and bubbles per minute
 
 ## Parts needed
 
-- An **M5Stack ATOM S3 Lite** (or another supported ATOM, see below)
-- A **sound sensor** for bubbles per minute (LM393 type module)
-- A **DS18B20** temperature probe (shield kit), with a 4.7 kΩ resistor between data and 3V3
+- An **M5Stack ATOM S3R LCD** (or another supported ATOM, see below)
+- Or an **M5Stack ATOM S3 Lite** (for sound version)
+- Optional: A **sound sensor** for bubbles per minute (LM393 type module)
+- Optional: A **DS18B20** temperature probe (shield kit), with a 4.7 kΩ resistor between data and 3V3
 - Optional: a **pressure sensor** (0.5–4.5 V, for example 55 PSI)
 - Optional: one of the two 3D-printable boxes
-- Optional, for temperature control: a **Shelly** or **Tasmota** smart plug
+- Optional, for temperature control: a **Shelly** or **Tasmota** WiFi smart plug
 
 ## Supported boards
 
@@ -53,7 +54,7 @@ Gravity (red) and temperature (blue) from the hydrometer, and bubbles per minute
 | M5Stack ATOM S3R LCD | ESP32-S3 | yes | vibration (gyro) or sound |
 | ??? M5Stack Sticks S3 based ???| ESP32-S3 | yes | vibration (gyro) or sound |
 
-Other builds is stored in "Releases", but they should be seen as legacy and/or unsupported, and included for a few older users. Currently a Wemos D1 Mini, ESP23 Devkit V1, and a version for "M5stack ESP32 LITE and Matrix" is stored.
+Other builds is stored in "Releases", but they should be seen as legacy and/or unsupported inn the longer run. Currently a Wemos D1 Mini (only for vibration bubbling rate and no eHydrometer support as of no Bluetooth), ESP23 Devkit V1, and a version for "M5stack ESP32 LITE (2020) and Matrix" is stored.
 
 > The M5stack Sticks is assumed to work as they also ESP32-S3 chip, but will need a custom pin mapping different till below. 
 
