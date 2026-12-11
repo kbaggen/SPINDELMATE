@@ -95,6 +95,9 @@
   summary { cursor: pointer; font-weight: 700; }
   details img { margin-top: 12px; border-radius: 8px; border: 1px solid var(--line); background: #fff; }
   esp-web-install-button { display: inline-block; margin-top: 12px; }
+  .dl { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .dl .btn { padding: 8px 14px; font-size: .88rem; }
+  .btn.line { color: var(--text); background: transparent; }
 
   .video { position: relative; aspect-ratio: 16 / 9; border-radius: var(--radius); overflow: hidden; background: #000; }
   .video iframe, .video a.poster { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
@@ -123,6 +126,7 @@
       <a href="#features">Features</a>
       <a href="#how">How it works</a>
       <a href="#hardware">Hardware</a>
+      <a href="#boxes">Boxes</a>
       <a href="#install">Install</a>
       <a href="#setup">Setup</a>
       <a href="#gui">Web interface</a>
@@ -222,7 +226,7 @@
           <li>Optional: a <b>sound sensor</b> (LM393 type module)</li>
           <li>Optional: a <b>DS18B20</b> temperature probe, with a 4.7 kΩ resistor between data and 3V3</li>
           <li>Optional: a <b>pressure sensor</b> (0.5–4.5 V, for example 55 PSI)</li>
-          <li>Optional: one of the two 3D-printable boxes</li>
+          <li>Optional: one of the two <a href="#boxes">3D-printable boxes</a></li>
           <li>Optional, for temperature control: a <b>Shelly</b> or <b>Tasmota</b> WiFi smart plug</li>
         </ul>
         <h3 style="margin-top:24px">Supported boards</h3>
@@ -259,6 +263,50 @@
         <li><b>Pressure sensor:</b> needs 5 V and is meant for the port. The signal into the ATOM must stay at or below 3.3 V, so do not exceed 35 PSI with a 55 PSI sensor.</li>
         <li><b>Sound sensor:</b> turn the small potentiometer up until the LED blinks on a real bubble and follows your bubbling rate, and no further. Remove ghost bubbles with the sound filter in the settings.</li>
         <li><b>Temperature probe:</b> a 4.7 kΩ resistor between data and 3V3. The extra GND and 3V3 pins power the probe from the pins next to its data pin.</li>
+      </ul>
+    </details>
+  </div>
+</section>
+
+<section id="boxes">
+  <div class="wrap">
+    <div class="kicker">3D-printed boxes</div>
+    <h2>Print a box for your logger</h2>
+    <p class="sub">Two boxes, one for each version. Both are a 28 × 28 mm tower that holds the ATOM near the top, with an arm out to a cap that sits on the airlock. The FermentCUBE logo is raised 0.6 mm on both sides.</p>
+    <div class="grid g2">
+      <div class="card">
+        <img class="shot" src="img/box-vibration.png" alt="The FermentCUBE vibration box with the raised logo on its side" loading="lazy" style="margin-bottom:14px">
+        <h3>Vibration box <span class="tag y">AtomS3R LCD</span></h3>
+        <p>The AtomS3R lies on rails at the top, so the screen is visible. A brace holds the box to a small cap that slips over the airlock, so the IMU feels every bubble. The USB-C cable goes in through the port window.</p>
+        <div class="dl">
+          <a class="btn primary" href="stl/fermentcube-vibration-box.stl" download>STL, one piece</a>
+          <a class="btn line" href="stl/fermentcube-vibration-box-body.stl" download>Body</a>
+          <a class="btn line" href="stl/fermentcube-vibration-box-logo-white.stl" download>Logo white</a>
+          <a class="btn line" href="stl/fermentcube-vibration-box-logo-yellow.stl" download>Logo yellow</a>
+          <a class="btn line" href="stl/fermentcube-vibration-box.scad" download>OpenSCAD</a>
+        </div>
+      </div>
+      <div class="card">
+        <img class="shot" src="img/box-sound.png" alt="The FermentCUBE sound box with its tall airlock cap and the raised logo" loading="lazy" style="margin-bottom:14px">
+        <h3>Sound box <span class="tag y">AtomS3 Lite</span></h3>
+        <p>A straight arm to a 26 mm tall cap with a sealing rim halfway up, so the sound sensor sits above the water. The sensor's 3-pin wire goes through a hole in the arm, and the DS18B20 probe through the hole in the floor.</p>
+        <div class="dl">
+          <a class="btn primary" href="stl/fermentcube-sound-box.stl" download>STL, one piece</a>
+          <a class="btn line" href="stl/fermentcube-sound-box-body.stl" download>Body</a>
+          <a class="btn line" href="stl/fermentcube-sound-box-logo-white.stl" download>Logo white</a>
+          <a class="btn line" href="stl/fermentcube-sound-box-logo-yellow.stl" download>Logo yellow</a>
+          <a class="btn line" href="stl/fermentcube-sound-box.scad" download>OpenSCAD</a>
+        </div>
+      </div>
+    </div>
+    <details>
+      <summary>Printing tips</summary>
+      <ul>
+        <li><b>One colour:</b> print the <i>one piece</i> STL. The raised logo shows by its shadow, or you can paint it.</li>
+        <li><b>Logo in colour:</b> load <i>Body</i>, <i>Logo white</i> and <i>Logo yellow</i> together in your slicer as one multi-part object. They line up by themselves. Give each part its own filament.</li>
+        <li><b>Material:</b> PETG handles the damp air around a fermenter better than PLA.</li>
+        <li><b>Supports:</b> print with the open top up. The arm and the cap may need supports underneath.</li>
+        <li><b>Your own changes:</b> the OpenSCAD files have settings at the top, for example the logo size, raised or engraved logo, and the fit around the ATOM.</li>
       </ul>
     </details>
   </div>
