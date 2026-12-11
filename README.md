@@ -18,7 +18,7 @@ It can log:
 * **Gravity and temperature** from a **TILT** hydrometer or a **RAPT Pill** (Bluetooth), or from an **iSPINDEL** (WiFi)
 * **Bubbles per minute (BPM)**, by sound or by vibration
 * **Wort temperature** from a DS18B20 probe
-* **Pressure** during fermentation
+* **Pressure** during fermentation --> https://github.com/kbaggen/FermentCUBE/wiki/Pressure-sensor
 
 
 <br clear="left"/>
