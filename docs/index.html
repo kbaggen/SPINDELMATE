@@ -3,469 +3,83 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FermentCUBE – iot hub for Brewfather</title>
-<meta name="description" content="FermentCUBE logs bubbles per minute, gravity, temperature and pressure to Brewfather, and controls a WiFi smart plug from your Brewfather fermentation plan.">
-<meta property="og:title" content="FermentCUBE – iot hub for Brewfather">
-<meta property="og:description" content="From bubbles to Brewfather: a fermentation logger and temperature controller on M5Stack ATOM boards.">
-<meta property="og:image" content="https://kbaggen.github.io/FermentCUBE/img/fermentcube-logo.png">
-<link rel="icon" href="img/fermentcube-logo.png">
+<title>FermentCUBE installer</title>
 <script type="module" src="https://unpkg.com/esp-web-tools@10.0.1/dist/web/install-button.js?module"></script>
 <style>
-  :root {
-    --yellow: #F5B800; --ink: #13201C; --text: #1f2a27; --muted: #5d6b66; --bg: #ffffff; --soft: #f5f6f4;
-    --line: #e2e6e3; --card: #ffffff; --link: #0f6b5c; --radius: 16px;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root { --text: #e9ecea; --muted: #a3aea9; --bg: #121715; --soft: #1a201e; --line: #2c3532; --card: #1a201e; --link: #7fd3c2; }
-  }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
-  body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-  img { max-width: 100%; height: auto; display: block; }
-  a { color: var(--link); }
-  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
-  code { background: var(--soft); border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px; font-size: .9em; }
-
-  /* top bar */
-  .bar { position: sticky; top: 0; z-index: 10; background: #0b0f0e; color: #fff; border-bottom: 3px solid var(--yellow); }
-  .bar .wrap { display: flex; align-items: center; gap: 18px; height: 60px; }
-  .bar .brand { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font-weight: 800; letter-spacing: -.01em; }
-  .bar .brand img { height: 39px; width: auto; }
-  .bar nav { display: flex; gap: 4px; margin-left: auto; overflow-x: auto; scrollbar-width: none; }
-  .bar nav a { color: #e8ece9; text-decoration: none; font-size: .9rem; padding: 6px 10px; border-radius: 8px; white-space: nowrap; }
-  .bar nav a:hover { background: #1f2826; }
-  .bar nav a.gh { background: var(--yellow); color: #111; font-weight: 700; }
-
-  /* hero */
-  .hero { background: #0b0f0e; color: #fff; padding: 56px 0 64px; }
-  .hero .wrap { display: grid; grid-template-columns: 1.05fr 1fr; gap: 44px; align-items: center; }
-  .hero h1 { margin: 10px 0 12px; font-size: clamp(2rem, 4.2vw, 3.2rem); line-height: 1.08; letter-spacing: -.02em; }
-  .hero h1 span { color: var(--yellow); }
-  .hero p.lead { color: #c9d1ce; font-size: 1.12rem; margin: 0 0 26px; }
-  .hero .logo { width: min(420px, 100%); }
-  .btns { display: flex; flex-wrap: wrap; gap: 12px; }
-  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 999px; font-weight: 700; text-decoration: none; border: 2px solid var(--yellow); }
-  .btn.primary { background: var(--yellow); color: #111; }
-  .btn.ghost { color: #fff; }
-  .hero .media { position: relative; border-radius: var(--radius); overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,.5); background: #000; }
-  .hero .media .play { position: absolute; right: 12px; bottom: 12px; background: var(--yellow); color: #111; font-weight: 700; font-size: .85rem; padding: 6px 12px; border-radius: 999px; text-decoration: none; }
-  .hero small { display: block; color: #8d9894; margin-top: 18px; font-size: .85rem; }
-
-  section { padding: 72px 0; border-bottom: 1px solid var(--line); }
-  section.alt { background: var(--soft); }
-  h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); margin: 0 0 8px; letter-spacing: -.015em; }
-  h2 + .sub { color: var(--muted); margin: 0 0 32px; max-width: 720px; }
-  h3 { margin: 0 0 6px; font-size: 1.12rem; }
-  .kicker { color: var(--yellow); font-weight: 800; text-transform: uppercase; letter-spacing: .08em; font-size: .78rem; }
-
-  .grid { display: grid; gap: 18px; }
-  .g3 { grid-template-columns: repeat(3, 1fr); }
-  .g2 { grid-template-columns: repeat(2, 1fr); }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
-  .card p { margin: 0; color: var(--muted); }
-  .icon { width: 44px; height: 44px; border-radius: 12px; background: var(--yellow); color: #111; display: grid; place-items: center; font-size: 1.35rem; margin-bottom: 12px; }
-
-  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
-  .shot { border-radius: var(--radius); border: 1px solid var(--line); overflow: hidden; background: #fff; }
-  .flow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 8px 0 26px; }
-  .flow .step { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; font-weight: 600; }
-  .flow .arr { color: var(--yellow); font-weight: 900; font-size: 1.3rem; }
-
-  table { width: 100%; border-collapse: collapse; font-size: .95rem; background: var(--card); border-radius: 12px; overflow: hidden; }
-  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
-  th { background: var(--soft); font-weight: 700; }
-  .tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; }
-
-  ol.steps { counter-reset: s; list-style: none; padding: 0; margin: 0; }
-  ol.steps li { counter-increment: s; position: relative; padding: 0 0 18px 48px; }
-  ol.steps li::before { content: counter(s); position: absolute; left: 0; top: -2px; width: 32px; height: 32px; border-radius: 50%; background: var(--yellow); color: #111; font-weight: 800; display: grid; place-items: center; }
-  .note { border-left: 4px solid var(--yellow); background: var(--soft); padding: 12px 16px; border-radius: 0 10px 10px 0; color: var(--muted); font-size: .95rem; }
-
-  .phone { width: 300px; max-width: 100%; height: 560px; margin: 0 auto; border: 10px solid #111; border-radius: 36px; overflow: hidden; background: #000; position: relative; box-shadow: 0 20px 40px rgba(0,0,0,.25); }
-  .phone .scroll { height: 100%; overflow-y: auto; scrollbar-width: none; }
-  .phone .scroll::-webkit-scrollbar { display: none; }
-  .phone img { width: 100%; }
-  .phone-cap { text-align: center; color: var(--muted); font-size: .88rem; margin-top: 10px; }
-
-  .boards .card img { height: 150px; width: 100%; object-fit: contain; margin-bottom: 12px; }
-  .tag { display: inline-block; font-size: .72rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; padding: 2px 8px; border-radius: 6px; background: var(--soft); border: 1px solid var(--line); color: var(--muted); margin-left: 6px; vertical-align: middle; }
-  .tag.y { background: var(--yellow); color: #111; border-color: var(--yellow); }
-
-  details { border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; background: var(--card); margin: 10px 0; }
-  summary { cursor: pointer; font-weight: 700; }
-  details img { margin-top: 12px; border-radius: 8px; border: 1px solid var(--line); background: #fff; }
-  esp-web-install-button { display: inline-block; margin-top: 12px; }
-  .dl { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
-  .dl .btn { padding: 8px 14px; font-size: .88rem; }
-  .btn.line { color: var(--text); background: transparent; }
-
-  .video { position: relative; aspect-ratio: 16 / 9; border-radius: var(--radius); overflow: hidden; background: #000; }
-  .video iframe, .video a.poster { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-  .video a.poster { display: grid; place-items: center; background: #000 center / contain no-repeat; }
-  .video a.poster span { background: var(--yellow); color: #111; font-weight: 800; padding: 14px 22px; border-radius: 999px; }
-
-  footer { background: #0b0f0e; color: #c9d1ce; padding: 44px 0; }
-  footer .wrap { display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between; }
-  footer a { color: var(--yellow); }
-  footer img.logo { height: 44px; width: auto; }
-
-  @media (max-width: 860px) {
-    .hero .wrap, .split, .g2 { grid-template-columns: 1fr; }
-    .g3 { grid-template-columns: 1fr 1fr; }
-    .bar nav a:not(.gh) { display: none; }
-  }
-  @media (max-width: 560px) { .g3 { grid-template-columns: 1fr; } }
+  :root { --bg:#ffffff; --fg:#1c1c1c; --muted:#5f6368; --card:#f4f4f2; --line:#dcdcd6; --link:#0b57d0; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#1b1b1b; --fg:#ececec; --muted:#a0a4a8; --card:#262626; --line:#3a3a3a; --link:#8ab4f8; } }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.5 system-ui,sans-serif; }
+  main { max-width:640px; margin:0 auto; padding:24px 16px 48px; }
+  img { max-width:100%; height:auto; }
+  a { color:var(--link); }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px 16px; margin:14px 0; }
+  .card h3 { margin:0 0 4px; font-size:1.05rem; }
+  .card p { margin:0 0 10px; color:var(--muted); font-size:.92rem; }
+  .note { color:var(--muted); font-size:.9rem; }
+  details { margin:8px 0 0; }
+  summary { cursor:pointer; font-weight:600; font-size:.95rem; }
+  details img { margin-top:10px; border:1px solid var(--line); border-radius:8px; background:#fff; }
+  details ul { margin:10px 0 0; padding-left:20px; font-size:.92rem; }
 </style>
 </head>
 <body>
+<main>
+  <img src="fermentcube-logo.png" alt="FermentCUBE - iot hub for Brewfather">
+  <h1>Install FermentCUBE</h1>
+  <p>Plug in your board with a USB data cable, then press the button for your board. Use Chrome or Edge on a computer.</p>
 
-<header class="bar">
-  <div class="wrap">
-    <a class="brand" href="#top"><img src="img/fermentcube-nav.png" alt="FermentCUBE"></a>
-    <nav>
-      <a href="#features">Features</a>
-      <a href="#how">How it works</a>
-      <a href="#hardware">Hardware</a>
-      <a href="#boxes">Boxes</a>
-      <a href="#install">Install</a>
-      <a href="#setup">Setup</a>
-      <a href="#gui">Web interface</a>
-      <a href="#plugs">Smart plugs</a>
-      <a class="gh" href="https://github.com/kbaggen/FermentCUBE">GitHub</a>
-    </nav>
-  </div>
-</header>
-
-<div class="hero" id="top">
-  <div class="wrap">
-    <div>
-      <div class="kicker" style="margin-top:4px">FermentCUBE · iot hub for Brewfather</div>
-      <h1>From bubbles <span>to Brewfather</span></h1>
-      <p class="lead">FermentCUBE is a fermentation logger that integrates fully with Brewfather. It counts the bubbles in your airlock, collects gravity and temperature from your hydrometer, and follows your Brewfather fermentation plan by switching a fridge or heater through a WiFi smart plug.</p>
-      <div class="btns">
-        <a class="btn primary" href="#install">Install FermentCUBE</a>
-        <a class="btn ghost" href="https://www.youtube.com/watch?v=G6xbQDmFyWk">▶ Watch the video</a>
-      </div>
-      <small>Runs on M5Stack ATOM boards (ESP32-S3). Formerly also known as SPINDELMATE and iBLOPPER.</small>
-    </div>
-    <div class="media">
-      <a href="https://www.youtube.com/watch?v=G6xbQDmFyWk"><img src="img/fermentcube-vibration1.gif" alt="FermentCUBE on an S-airlock – click to watch the video on YouTube" width="480" height="270"></a>
-    </div>
-  </div>
-</div>
-
-<section id="features">
-  <div class="wrap">
-    <div class="kicker">What it does</div>
-    <h2>One small cube, your whole fermentation in Brewfather</h2>
-    <p class="sub">FermentCUBE sends everything to Brewfather as a Custom Stream, so it shows up next to your recipe and batch.</p>
-    <div class="grid g3">
-      <div class="card"><div class="icon">🫧</div><h3>Bubbles per minute</h3><p>Counts the airlock activity by sound with a small microphone sensor, or by vibration with the built-in IMU of the AtomS3R.</p></div>
-      <div class="card"><div class="icon">📈</div><h3>Gravity and temperature</h3><p>Picks up a <b>TILT</b> hydrometer or a <b>RAPT Pill</b> over Bluetooth, or an <b>iSPINDEL</b> over WiFi, and forwards the readings.</p></div>
-      <div class="card"><div class="icon">🌡️</div><h3>Wort temperature</h3><p>Reads a waterproof DS18B20 probe, for an exact temperature even without a hydrometer.</p></div>
-      <div class="card"><div class="icon">⏱️</div><h3>Pressure</h3><p>Logs the pressure during fermentation with an analog 0.5–4.5 V pressure sensor. <a href="https://github.com/kbaggen/FermentCUBE/wiki/Pressure-sensor">More on the wiki</a>.</p></div>
-      <div class="card"><div class="icon">❄️</div><h3>Temperature control</h3><p>Reads the set temperature from your Brewfather fermentation plan and switches a fridge or heater through a Shelly or Tasmota smart plug.</p></div>
-      <div class="card"><div class="icon">📱</div><h3>Web interface</h3><p>Live overview and all settings at <code>fermentcube.local</code>, including a serial log, so you never need a USB cable.</p></div>
-    </div>
-  </div>
-</section>
-
-<section id="how" class="alt">
-  <div class="wrap">
-    <div class="kicker">How it works</div>
-    <h2>From the airlock to your Brewfather batch</h2>
-    <p class="sub">The logger sits on the airlock, collects its readings over a cycle, and sends them to Brewfather. Back it gets the set temperature, which it holds with your smart plug.</p>
-    <div class="flow">
-      <div class="step">🫧 Airlock and sensors</div><div class="arr">→</div>
-      <div class="step">FermentCUBE</div><div class="arr">→</div>
-      <div class="step">Brewfather (Custom Stream)</div><div class="arr">→</div>
-      <div class="step">Set temperature back</div><div class="arr">→</div>
-      <div class="step">WiFi smart plug</div>
-    </div>
-    <a href="img/system-overview.png"><img class="shot" src="img/system-overview.png" onerror="this.onerror=null;this.src='https://github.com/user-attachments/assets/8a03d223-a074-4c13-a04d-948c1d951ee6';this.parentNode.href=this.src" alt="FermentCUBE system overview: hydrometers, boards, wired sensors, Brewfather and smart plugs" loading="lazy"></a>
-  </div>
-</section>
-
-<section id="example">
-  <div class="wrap split">
-    <div>
-      <div class="kicker">A real batch</div>
-      <h2>A fermentation logged by FermentCUBE</h2>
-      <p>Gravity (red) and temperature (blue) from the hydrometer, and bubbles per minute (green) from the logger, all in Brewfather. The dotted line is the fermentation plan: 20 °C, then 22 °C, then a cold crash to 4 °C, held by the smart plug.</p>
-      <p><a class="btn primary" href="https://share.brewfather.app/rhadnVuxhFxjFZ">See the live batch in Brewfather</a></p>
-    </div>
-    <div>
-      <a href="https://share.brewfather.app/rhadnVuxhFxjFZ"><img class="shot" src="img/brewfather-chart.png" alt="Brewfather chart of batch 131 with gravity, temperature and bubbles per minute" loading="lazy"></a>
-    </div>
-  </div>
-</section>
-
-<section id="hardware" class="alt">
-  <div class="wrap">
-    <div class="kicker">Hardware</div>
-    <h2>Two versions, pick your way to count bubbles</h2>
-    <p class="sub">Both use an M5Stack ATOM with an ESP32-S3. Everything else is optional, so you can start small and add sensors later.</p>
-    <div class="grid g2 boards">
-      <div class="card">
-        <img src="img/fermentcube-vibration1.gif" alt="Vibration version on the airlock" loading="lazy">
-        <h3>Vibration version <span class="tag y">AtomS3R LCD</span></h3>
-        <p>The built-in IMU feels every bubble through the airlock. The screen shows the bubbles. Also works on the AtomS3 LCD <span class="tag">EOL</span>.</p>
-      </div>
-      <div class="card">
-        <img src="img/fermentcube-sound.gif" alt="Sound version on the airlock" loading="lazy">
-        <h3>Sound version <span class="tag y">AtomS3 Lite</span></h3>
-        <p>A small LM393 microphone sensor listens to the airlock. A balloon keeps moisture off it, and a strip of tape keeps the fragile mic steady.</p>
-      </div>
-    </div>
-
-    <div class="split" style="margin-top:40px; align-items:start">
-      <div>
-        <h3>Parts list</h3>
-        <ul>
-          <li>An <b>M5Stack ATOM S3R LCD</b> (vibration), or an <b>M5Stack ATOM S3 Lite</b> (sound)</li>
-          <li>Optional: a <b>sound sensor</b> (LM393 type module)</li>
-          <li>Optional: a <b>DS18B20</b> temperature probe, with a 4.7 kΩ resistor between data and 3V3</li>
-          <li>Optional: a <b>pressure sensor</b> (0.5–4.5 V, for example 55 PSI)</li>
-          <li>Optional: one of the two <a href="#boxes">3D-printable boxes</a></li>
-          <li>Optional, for temperature control: a <b>Shelly</b> or <b>Tasmota</b> WiFi smart plug</li>
-        </ul>
-        <h3 style="margin-top:24px">Supported boards</h3>
-        <div class="tablewrap"><table>
-          <tr><th>Board</th><th>Chip</th><th>Built-in IMU</th><th>Bubbles by</th></tr>
-          <tr><td>M5Stack ATOM S3 Lite</td><td>ESP32-S3</td><td>none</td><td>sound</td></tr>
-          <tr><td>M5Stack ATOM S3R LCD</td><td>ESP32-S3</td><td>yes</td><td>vibration or sound</td></tr>
-          <tr><td>M5Stack Sticks (S3 based)</td><td>ESP32-S3</td><td>yes</td><td>expected to work, needs its own pin mapping</td></tr>
-        </table></div>
-        <p class="note" style="margin-top:14px">Older builds (Wemos D1 Mini, ESP32 DevKit V1, M5Stack ATOM Lite 2020 and Matrix) can still be installed from the <a href="#install">Install</a> section, but are legacy and not supported in the longer run.</p>
-      </div>
-      <div class="card" style="text-align:center">
-        <img src="img/real-logger.jpg" alt="A real FermentCUBE logger on an airlock, showing B:29, T:4.1 and G:1.008" loading="lazy" style="max-height:520px; margin:0 auto">
-        <p style="margin-top:10px">A real logger at work: 29 bubbles/min, 4.1 °C and SG 1.008.</p>
-      </div>
-    </div>
-
-    <h3 style="margin-top:40px">Pins</h3>
-    <p class="sub" style="margin-bottom:14px">Wire the sensors as below. All pins can be changed on the settings page, and each sensor can be set to <i>Not used</i>.</p>
-    <div class="tablewrap"><table>
-      <tr><th>Function</th><th>ATOM S3R / S3 LCD</th><th>ATOM S3 Lite</th></tr>
-      <tr><td>Sound sensor (bubbles)</td><td>Gyro (vibration)</td><td><b>G39</b></td></tr>
-      <tr><td>Pressure sensor (analog)</td><td><b>G2</b></td><td><b>G2</b></td></tr>
-      <tr><td>Temp probe data</td><td><b>G7</b></td><td><b>G7</b></td></tr>
-      <tr><td>Extra GND pin</td><td><b>G5</b> (for temp)</td><td><b>G5</b> (for temp)</td></tr>
-      <tr><td>Extra GND pin 2</td><td>Not used</td><td><b>G38</b> (for sound)</td></tr>
-      <tr><td>Extra 3V3 pin</td><td><b>G6</b> (for temp)</td><td><b>G6</b> (for temp)</td></tr>
-      <tr><td>Built-in IMU</td><td>yes</td><td>none</td></tr>
-      <tr><td>Bubble indicator</td><td>LCD circle</td><td>RGB LED</td></tr>
-    </table></div>
+  <div class="card">
+    <h3>ESP32 DevKit V1</h3>
+    <p>Classic ESP32 development board.</p>
+    <esp-web-install-button manifest="manifest-devkit.json"></esp-web-install-button>
     <details>
-      <summary>Wiring notes</summary>
-      <ul>
-        <li><b>Pressure sensor:</b> needs 5 V and is meant for the port. The signal into the ATOM must stay at or below 3.3 V, so do not exceed 35 PSI with a 55 PSI sensor.</li>
-        <li><b>Sound sensor:</b> turn the small potentiometer up until the LED blinks on a real bubble and follows your bubbling rate, and no further. Remove ghost bubbles with the sound filter in the settings.</li>
-        <li><b>Temperature probe:</b> a 4.7 kΩ resistor between data and 3V3. The extra GND and 3V3 pins power the probe from the pins next to its data pin.</li>
-      </ul>
+      <summary>Wiring: ESP32 DevKit V1 pinout</summary>
+      <a href="devkit-pinout.png" target="_blank" rel="noopener">
+        <img src="devkit-pinout.png" alt="Pinout diagram for the ESP32 DevKit V1 with sound sensor, pressure sensor, temperature probe and MPU6050. The pressure reading is unstable on the classic ESP32.">
+      </a>
+      <p class="note">Click the picture to open it full size. The pressure reading is unstable on the classic ESP32. The picture lists what helps.</p>
     </details>
   </div>
-</section>
 
-<section id="boxes">
-  <div class="wrap">
-    <div class="kicker">3D-printed boxes</div>
-    <h2>Print a box for your logger</h2>
-    <p class="sub">Two boxes, one for each version. Both are a 28 × 28 mm tower that holds the ATOM near the top, with an arm out to a cap that sits on the airlock. The FermentCUBE logo is raised 0.6 mm on both sides.</p>
-    <div class="grid g2">
-      <div class="card">
-        <img class="shot" src="img/box-vibration.png" alt="The FermentCUBE vibration box with the raised logo on its side" loading="lazy" style="margin-bottom:14px">
-        <h3>Vibration box <span class="tag y">AtomS3R LCD</span></h3>
-        <p>The AtomS3R lies on rails at the top, so the screen is visible. A brace holds the box to a small cap that slips over the airlock, so the IMU feels every bubble. The USB-C cable goes in through the port window.</p>
-        <div class="dl">
-          <a class="btn primary" href="stl/fermentcube-vibration-box.stl" download>STL, one piece</a>
-          <a class="btn line" href="stl/fermentcube-vibration-box-body.stl" download>Body</a>
-          <a class="btn line" href="stl/fermentcube-vibration-box-logo-white.stl" download>Logo white</a>
-          <a class="btn line" href="stl/fermentcube-vibration-box-logo-yellow.stl" download>Logo yellow</a>
-          <a class="btn line" href="stl/fermentcube-vibration-box.scad" download>OpenSCAD</a>
-        </div>
-      </div>
-      <div class="card">
-        <img class="shot" src="img/box-sound.png" alt="The FermentCUBE sound box with its tall airlock cap and the raised logo" loading="lazy" style="margin-bottom:14px">
-        <h3>Sound box <span class="tag y">AtomS3 Lite</span></h3>
-        <p>A straight arm to a 26 mm tall cap with a sealing rim halfway up, so the sound sensor sits above the water. The sensor's 3-pin wire goes through a hole in the arm, and the DS18B20 probe through the hole in the floor.</p>
-        <div class="dl">
-          <a class="btn primary" href="stl/fermentcube-sound-box.stl" download>STL, one piece</a>
-          <a class="btn line" href="stl/fermentcube-sound-box-body.stl" download>Body</a>
-          <a class="btn line" href="stl/fermentcube-sound-box-logo-white.stl" download>Logo white</a>
-          <a class="btn line" href="stl/fermentcube-sound-box-logo-yellow.stl" download>Logo yellow</a>
-          <a class="btn line" href="stl/fermentcube-sound-box.scad" download>OpenSCAD</a>
-        </div>
-      </div>
-    </div>
+  <div class="card">
+    <h3>Wemos D1 Mini</h3>
+    <p>ESP8266 board. Gyro (MPU6050) and temperature probe.</p>
+    <esp-web-install-button manifest="manifest-d1mini.json"></esp-web-install-button>
     <details>
-      <summary>Printing tips</summary>
+      <summary>Wiring: Wemos D1 Mini</summary>
+      <a href="d1mini-wiring.png" target="_blank" rel="noopener">
+        <img src="d1mini-wiring.png" alt="Wiring diagram for the Wemos D1 Mini with an MPU6050 gyro and a DS18B20 temperature probe. A resistor goes from D7 to 3V3.">
+      </a>
       <ul>
-        <li><b>One colour:</b> print the <i>one piece</i> STL. The raised logo shows by its shadow, or you can paint it.</li>
-        <li><b>Logo in colour:</b> load <i>Body</i>, <i>Logo white</i> and <i>Logo yellow</i> together in your slicer as one multi-part object. They line up by themselves. Give each part its own filament.</li>
-        <li><b>Material:</b> PETG handles the damp air around a fermenter better than PLA.</li>
-        <li><b>Supports:</b> print with the open top up. The arm and the cap may need supports underneath.</li>
-        <li><b>Your own changes:</b> the OpenSCAD files have settings at the top, for example the logo size, raised or engraved logo, and the fit around the ATOM.</li>
+        <li><b>MPU6050:</b> SDA to D3, SCL to D4, GND to G, VCC to 5V.</li>
+        <li><b>Temperature probe:</b> data to D7, GND to D5, VCC to 3V3.</li>
+        <li><b>Resistor:</b> goes from D7 to 3V3 (4.7 k&Omega;).</li>
       </ul>
+      <p class="note">Pins as drawn in the picture. The picture shows the back side of the D1 Mini. Click it to open it full size.</p>
     </details>
   </div>
-</section>
 
-<section id="install">
-  <div class="wrap">
-    <div class="kicker">Install</div>
-    <h2>Install the firmware from your browser</h2>
-    <p class="sub">Plug in the board with a USB data cable, open this page in <b>Chrome or Edge</b> on a computer, and press the button for your board. Nothing to download.</p>
-    <div class="grid g2" style="align-items:start">
-      <div class="card">
-        <h3>M5Stack ATOM S3R LCD and ATOM S3 Lite <span class="tag y">recommended</span></h3>
-        <p>ESP32-S3. The vibration version (S3R LCD, also the S3 LCD) and the sound version (S3 Lite).</p>
-        <esp-web-install-button manifest="manifest-atoms3.json"></esp-web-install-button>
-        <p class="note" style="margin-top:14px">If no port shows up: hold the button on the side of the ATOM for 2 seconds, until the LED lights green, then press Connect again.</p>
-      </div>
-      <div class="card">
-        <h3>Other ESP32 boards <span class="tag">legacy</span></h3>
-        <p>Older builds. They work, but are not supported in the longer run.</p>
-        <details>
-          <summary>M5Stack ATOM Lite (2020) and ATOM Matrix</summary>
-          <esp-web-install-button manifest="manifest-atom.json"></esp-web-install-button>
-        </details>
-        <details>
-          <summary>ESP32 DevKit V1</summary>
-          <esp-web-install-button manifest="manifest-devkit.json"></esp-web-install-button>
-          <a href="devkit-pinout.png" target="_blank" rel="noopener"><img src="devkit-pinout.png" alt="Pinout diagram for the ESP32 DevKit V1 with sound sensor, pressure sensor, temperature probe and MPU6050" loading="lazy"></a>
-          <p class="note" style="margin-top:10px">The pressure reading is unstable on the classic ESP32. The picture lists what helps.</p>
-        </details>
-        <details>
-          <summary>Wemos D1 Mini (ESP8266)</summary>
-          <esp-web-install-button manifest="manifest-d1mini.json"></esp-web-install-button>
-          <a href="d1mini-wiring.png" target="_blank" rel="noopener"><img src="d1mini-wiring.png" alt="Wiring diagram for the Wemos D1 Mini with an MPU6050 gyro and a DS18B20 temperature probe" loading="lazy"></a>
-          <ul>
-            <li><b>MPU6050:</b> SDA to D3, SCL to D4, GND to G, VCC to 5V.</li>
-            <li><b>Temperature probe:</b> data to D7, GND to D5, VCC to 3V3, and a 4.7 kΩ resistor from D7 to 3V3.</li>
-          </ul>
-          <p class="note">Vibration only, and no hydrometer support, as the D1 Mini has no Bluetooth.</p>
-        </details>
-      </div>
-    </div>
-    <p class="note" style="margin-top:20px"><b>First install:</b> tick <i>Erase device</i> to clear old settings. For an update, leave it unticked to keep your WiFi and Brewfather settings. If no port shows up, try another USB cable (some only charge), or hold the BOOT button while pressing Connect. On Windows you may need the USB driver from <a href="https://docs.m5stack.com/en/download">M5Stack downloads</a>.</p>
+  <div class="card">
+    <h3>M5Stack AtomS3 / AtomS3 Lite</h3>
+    <p>ESP32-S3 board, with the LCD (AtomS3) or without (AtomS3 Lite).</p>
+    <esp-web-install-button manifest="manifest-atoms3.json"></esp-web-install-button>
+    <details>
+      <summary>Default pins: AtomS3 / AtomS3 Lite</summary>
+      <a href="default-pins.png" target="_blank" rel="noopener">
+        <img src="default-pins.png" alt="Table of the default pins for the AtomS3, AtomS3 Lite, ATOM Matrix and ATOM Lite builds.">
+      </a>
+      <ul>
+        <li><b>Pressure sensor:</b> signal to G2, 5 V from the 5V pin.</li>
+        <li><b>Temperature probe:</b> data to G7, GND to G5, VCC to G6 (with a 4.7 k&Omega; resistor between data and VCC).</li>
+        <li><b>AtomS3 Lite sound sensor:</b> signal to G39, GND to G38, 3V3 from the 3V3 pin.</li>
+        <li><b>AtomS3 with LCD:</b> bubbles are counted by the built-in gyro (vibration).</li>
+      </ul>
+      <p class="note">Click the picture to open it full size. Every pin can be changed on the settings page, and each sensor can be set to &ldquo;Not used&rdquo;. The firmware is not tested on every board yet, so check the pins on your own board before you power it.</p>
+    </details>
   </div>
-</section>
 
-<section id="setup" class="alt">
-  <div class="wrap split" style="align-items:start">
-    <div>
-      <div class="kicker">First setup</div>
-      <h2>Up and running in three steps</h2>
-      <ol class="steps" style="margin-top:20px">
-        <li><b>Power on the logger.</b> With no WiFi saved, it opens its own WiFi network <i>FermentCUBE…</i> for about 6 minutes.</li>
-        <li><b>Join that network</b> on your phone or PC and enter your own WiFi name and password. If the page does not open by itself, go to <code>192.168.4.1</code>.</li>
-        <li><b>Open <a href="http://fermentcube.local">http://fermentcube.local</a></b> (or the IP address your router shows). Give each logger its own name on the settings page.</li>
-      </ol>
-      <h3 style="margin-top:28px">Connect Brewfather</h3>
-      <ol class="steps" style="margin-top:14px">
-        <li>In Brewfather, copy your <b>Custom Stream</b> link and paste it into <i>Brewfather URL</i>.</li>
-        <li>For temperature control, add your Brewfather <b>credentials</b>: your user ID and an API key with the <code>batches.read</code> scope.</li>
-        <li>Enter the <b>batch number</b> in the overview. FermentCUBE then follows the fermentation plan of that batch.</li>
-      </ol>
-      <p class="note">The page asks for a login. The default is <b>admin / change_me</b>. Change it under <i>Web page login</i> at the bottom of the settings.</p>
-    </div>
-    <div>
-      <div class="video" id="video">
-        <a class="poster" href="https://www.youtube.com/watch?v=G6xbQDmFyWk" style="background-image:url('https://img.youtube.com/vi/G6xbQDmFyWk/maxresdefault.jpg')"><span>▶ Play the video</span></a>
-      </div>
-      <p class="phone-cap">The full FermentCUBE video, with both versions and the Brewfather set point.</p>
-    </div>
-  </div>
-</section>
-
-<section id="gui">
-  <div class="wrap split" style="align-items:start">
-    <div>
-      <div class="kicker">Web interface</div>
-      <h2>Everything live, no cable needed</h2>
-      <p>Open <code>fermentcube.local</code>. At the top is an <b>overview</b> of what the logger is doing now, then a live <b>serial log</b>, and below it all <b>settings</b>.</p>
-      <div class="tablewrap"><table>
-        <tr><th>Overview row</th><th>What it shows</th></tr>
-        <tr><td><b>Brewfather set temp</b></td><td>The set temperature from your fermentation plan, with the batch number, or why Brewfather refused (wrong credentials, batch not found, no fermentation steps).</td></tr>
-        <tr><td><b>SmartPlug</b></td><td>Heating, cooling or idle, and whether the plug answers.</td></tr>
-        <tr><td><b>Temperature</b></td><td>From the probe, or from the TILT, RAPT Pill or iSPINDEL, with an average.</td></tr>
-        <tr><td><b>Gravity</b></td><td>From the TILT, RAPT Pill or iSPINDEL, with its source and an average.</td></tr>
-        <tr><td><b>Bubbles/min</b></td><td>The number of bubbles per minute.</td></tr>
-        <tr><td><b>Pressure</b></td><td>The pressure in PSI, or "No sensor".</td></tr>
-        <tr><td><b>Next send/Cycle</b></td><td>A countdown to the next send to Brewfather.</td></tr>
-      </table></div>
-      <details>
-        <summary>All settings explained</summary>
-        <div class="tablewrap" style="margin-top:12px"><table>
-          <tr><th>Section</th><th>What you set</th></tr>
-          <tr><td><b>General</b></td><td><b>Activity sensor:</b> gyro sensitivity 2–5 (lower counts more), 1000 for the sound sensor, 0 for off. <b>Time to run:</b> minutes per cycle. <b>Sound filter:</b> ignores short spikes, 50–250 µs. Temperature unit, bubble colour and, on the AtomS3, display rotation.</td></tr>
-          <tr><td><b>Brewfather</b></td><td>The Custom Stream link, and your credentials (user ID and API key with <code>batches.read</code>) for the set temperature.</td></tr>
-          <tr><td><b>eHydrometer</b></td><td>0 = logger alone. TILT colour (1–8), RAPT Pill MAC address (or 100), or iSPINDEL chip ID. A polynomial corrects the gravity, e.g. <code>1*sg+0.003</code>.</td></tr>
-          <tr><td><b>Pressure sensor</b></td><td>Baseline volt (at zero pressure) and PSI factor, for a 55 PSI sensor.</td></tr>
-          <tr><td><b>Pins</b></td><td>The pin of each sensor and its GND and 3V3 pins. The page refuses two sensors on one pin.</td></tr>
-          <tr><td><b>TempControl</b></td><td>Heating and cooling separately: no, Shelly or Tasmota, the plug's IP address, and the hysteresis.</td></tr>
-          <tr><td><b>Network name</b></td><td>The host name, so the page opens at <code>name.local</code>.</td></tr>
-          <tr><td><b>Web page login</b></td><td>Username and password. Leave the password empty to keep it.</td></tr>
-        </table></div>
-      </details>
-      <details>
-        <summary>How a cycle works</summary>
-        <p>Each cycle runs for <i>Time to run</i> minutes. After that the logger scans for your TILT or RAPT Pill for ten times the cycle in seconds plus 10 seconds (5 min → 60 s), then sends to Brewfather. A TILT sends every 10 seconds; a RAPT Pill can be set to send every minute. As soon as an iSPINDEL is seen, Bluetooth scanning stops. Point the iSPINDEL at the logger's access point (<code>192.168.4.1</code>, port <b>8080</b>, path <b>/</b>, HTTP, Celsius) and enter its chip ID. More on the <a href="https://github.com/kbaggen/SPINDELMATE/wiki/iSPINDEL-support-for-SPINDELMATE">iSPINDEL wiki page</a>.</p>
-      </details>
-    </div>
-    <div>
-      <div class="phone"><div class="scroll" id="phoneScroll"><img src="img/gui-full.jpg" alt="The full FermentCUBE web interface: overview, serial log and settings"></div></div>
-      <p class="phone-cap">Scroll inside the phone to see the whole page.</p>
-    </div>
-  </div>
-</section>
-
-<section id="plugs" class="alt">
-  <div class="wrap">
-    <div class="kicker">Temperature control</div>
-    <h2>Supported smart plugs</h2>
-    <p class="sub">FermentCUBE switches the plugs over HTTP on your local network, so no cloud account is needed. Set the plug's IP address for heating and for cooling.</p>
-    <div class="grid g3">
-      <div class="card"><h3>Shelly</h3><p>PLUG S · PLUS PLUG US · Shelly 1 · Shelly 1 PM · PRO 1 · PRO 1 PM</p></div>
-      <div class="card"><h3>Tasmota</h3><p>Martin Jerry Mini Smart Plug · Athom Tasmota EU Plug V2, and very likely other Tasmota plugs</p></div>
-      <div class="card"><h3>More</h3><p>See <a href="https://github.com/kbaggen/SPINDELMATE/wiki/Temperature-Control-by-WiFI-Smart-Plug">Temperature control by WiFi smart plug</a> on the wiki.</p></div>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <div class="wrap">
-    <div>
-      <img class="logo" src="img/fermentcube-logo.png" alt="FermentCUBE">
-      <p style="margin:10px 0 0">From bubbles to Brewfather.</p>
-    </div>
-    <div>
-      <a href="https://github.com/kbaggen/FermentCUBE">GitHub</a> ·
-      <a href="https://github.com/kbaggen/FermentCUBE/wiki">Wiki</a> ·
-      <a href="https://www.youtube.com/watch?v=G6xbQDmFyWk">YouTube</a>
-    </div>
-    <a href="https://www.buymeacoffee.com/kbaggen"><img src="https://img.buymeacoffee.com/button-api/?text=Buy%20me%20a%20Beer!&emoji=%F0%9F%8D%BA&slug=kbaggen&button_colour=FFDD00&font_colour=000000&font_family=Cookie&outline_colour=000000&coffee_colour=ffffff" alt="Buy me a Beer!" height="40"></a>
-  </div>
-</footer>
-
-<script>
-  // Play the YouTube video in place when the poster is clicked
-  document.querySelector('#video .poster').addEventListener('click', e => {
-    e.preventDefault();
-    document.getElementById('video').innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/G6xbQDmFyWk?autoplay=1" title="FermentCUBE video" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
-  });
-  // Slowly scroll the phone screenshot once, so visitors see there is more
-  const ph = document.getElementById('phoneScroll');
-  let started = false;
-  new IntersectionObserver(([en]) => {
-    if (!en.isIntersecting || started) return; started = true;
-    const end = Math.min(ph.scrollHeight - ph.clientHeight, 1400); let y = 0;
-    const step = () => { if (y >= end) return; y += 2; ph.scrollTop = y; requestAnimationFrame(step); };
-    ['wheel', 'touchstart', 'mousedown'].forEach(ev => ph.addEventListener(ev, () => { y = 1e9; }, { passive: true }));
-    setTimeout(step, 600);
-  }, { threshold: .6 }).observe(ph);
-</script>
+  <p class="note"><b>First install:</b> tick <i>Erase device</i> to clear old settings. For an update, leave it unticked to keep your Wi-Fi and Brewfather settings. After the install the board opens a Wi-Fi network called <i>FermentCUBE…</i>. Join it and enter your Wi-Fi details at 192.168.4.1.</p>
+  <p class="note">Version 1.0. If no port shows up, try another cable, or hold the BOOT button while pressing Connect.</p>
+</main>
 </body>
 </html>
