@@ -24,7 +24,7 @@ It can log:
 ## Quick start
 
 1. **Get the hardware:** an M5Stack ATOM S3R LCD (vibration) or ATOM S3 Lite (sound), plus the optional sensors. See [Hardware](https://kbaggen.github.io/FermentCUBE/#hardware).
-2. **Install the firmware** with the installer from [Releases](https://github.com/kbaggen/FermentCUBE/releases). See [Install](https://kbaggen.github.io/FermentCUBE/#install).
+2. **Install the firmware** straight from your browser (Chrome or Edge) on the [Install](https://kbaggen.github.io/FermentCUBE/#install) page.
 3. **Set it up:** join the logger's WiFi, enter your own WiFi, then open `http://fermentcube.local` and add your Brewfather Custom Stream link and credentials. See [Setup](https://kbaggen.github.io/FermentCUBE/#setup).
 
 ## Supported boards
@@ -34,7 +34,7 @@ It can log:
 | M5Stack ATOM S3 Lite | ESP32-S3 | none | sound |
 | M5Stack ATOM S3R LCD | ESP32-S3 | yes | vibration (gyro) or sound |
 
-Older builds (Wemos D1 Mini, ESP32 DevKit V1, M5Stack ATOM Lite 2020 and Matrix) are kept in Releases as legacy.
+Older builds (Wemos D1 Mini, ESP32 DevKit V1, M5Stack ATOM Lite 2020 and Matrix) can also be installed from the homepage, as legacy.
 
 ## Documentation
 
@@ -49,4 +49,3 @@ Everything else lives on the homepage:
 ## Repository
 
 * `docs/` – the homepage (GitHub Pages) and the web installer (`manifest-*.json`, `firmware/`)
-* Releases – the installers for each board
