@@ -87,6 +87,7 @@
   .phone img { width: 100%; }
   .phone-cap { text-align: center; color: var(--muted); font-size: .88rem; margin-top: 10px; }
 
+  .boards .card video { height: 150px; width: 100%; object-fit: contain; margin-bottom: 12px; border-radius: 6px; background: #1a1a1a; }
   .boards .card img { height: 150px; width: 100%; object-fit: contain; margin-bottom: 12px; }
   .tag { display: inline-block; font-size: .72rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; padding: 2px 8px; border-radius: 6px; background: var(--soft); border: 1px solid var(--line); color: var(--muted); margin-left: 6px; vertical-align: middle; }
   .tag.y { background: var(--yellow); color: #111; border-color: var(--yellow); }
@@ -263,7 +264,7 @@
     <p class="sub">Both use an M5Stack ATOM with an ESP32-S3. Everything else is optional, so you can start small and add sensors later.</p>
     <div class="grid g2 boards">
       <div class="card">
-        <img src="img/fermentcube-vibration-bridge.gif" alt="Vibration version on the airlock" loading="lazy">
+        <video src="img/fermentcube-vibration.mp4" autoplay loop muted playsinline preload="metadata" aria-label="Vibration version on the airlock"></video>
         <h3>Vibration version <span class="tag y">AtomS3R LCD</span></h3>
         <p>The built-in IMU feels every bubble through the airlock. The screen shows the bubbles. Also works on the AtomS3 LCD <span class="tag">EOL</span>.</p>
       </div>
