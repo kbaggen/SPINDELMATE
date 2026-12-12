@@ -450,29 +450,28 @@
 </section>
 
 <section id="setup" class="alt">
-  <div class="wrap split" style="align-items:start">
-    <div>
-      <div class="kicker">First setup</div>
-      <h2>Up and running in three steps</h2>
-      <ol class="steps" style="margin-top:20px">
-        <li><b>Power on the logger.</b> With no WiFi saved, it opens its own WiFi network <i>FermentCUBE…</i> for about 6 minutes.</li>
-        <li><b>Join that network</b> on your phone or PC and enter your own WiFi name and password. If the page does not open by itself, go to <code>192.168.4.1</code>.</li>
-        <li><b>Open <a href="http://fermentcube.local">http://fermentcube.local</a></b> (or the IP address your router shows). Give each logger its own name on the settings page.</li>
-      </ol>
-      <h3 style="margin-top:28px">Connect Brewfather</h3>
-      <ol class="steps" style="margin-top:14px">
-        <li>In Brewfather, copy your <b>Custom Stream</b> link and paste it into <i>Brewfather URL</i>.</li>
-        <li>For temperature control, add your Brewfather <b>credentials</b>: your user ID and an API key with the <code>batches.read</code> scope.</li>
-        <li>Enter the <b>batch number</b> in the overview. FermentCUBE then follows the fermentation plan of that batch.</li>
-      </ol>
-      <p class="note">The page asks for a login. The default is <b>admin / change_me</b>. Change it under <i>Web page login</i> at the bottom of the settings.</p>
-    </div>
-    <div>
-      <div class="video" id="video">
-        <a class="poster" href="https://www.youtube.com/watch?v=G6xbQDmFyWk" style="background-image:url('https://img.youtube.com/vi/G6xbQDmFyWk/maxresdefault.jpg')"><span>▶ Play the video</span></a>
+  <div class="wrap">
+    <div class="kicker">First setup</div>
+    <h2>Up and running in six steps</h2>
+    <div class="split" style="align-items:start; margin-top:20px">
+      <div>
+        <h3>Set up the logger</h3>
+        <ol class="steps" style="margin-top:14px">
+          <li><b>Power on the logger.</b> With no WiFi saved, it opens its own WiFi network <i>FermentCUBE…</i> for about 6 minutes.</li>
+          <li><b>Join that network</b> on your phone or PC and enter your own WiFi name and password. If the page does not open by itself, go to <code>192.168.4.1</code>.</li>
+          <li><b>Open <a href="http://fermentcube.local">http://fermentcube.local</a></b> (or the IP address your router shows). Give each logger its own name on the settings page.</li>
+        </ol>
       </div>
-      <p class="phone-cap">The full FermentCUBE video, with both versions and the Brewfather set point.</p>
+      <div>
+        <h3>Connect Brewfather</h3>
+        <ol class="steps" style="margin-top:14px; counter-reset: s 3">
+          <li>In Brewfather, copy your <b>Custom Stream</b> link and paste it into <i>Brewfather URL</i>.</li>
+          <li>For temperature control, add your Brewfather <b>credentials</b>: your user ID and an API key with the <code>batches.read</code> scope.</li>
+          <li>Enter the <b>batch number</b> in the overview. FermentCUBE then follows the fermentation plan of that batch.</li>
+        </ol>
+      </div>
     </div>
+    <p class="note" style="margin-top:8px">The page asks for a login. The default is <b>admin / change_me</b>. Change it under <i>Web page login</i> at the bottom of the settings.</p>
   </div>
 </section>
 
@@ -597,11 +596,6 @@
 </footer>
 
 <script>
-  // Play the YouTube video in place when the poster is clicked
-  document.querySelector('#video .poster').addEventListener('click', e => {
-    e.preventDefault();
-    document.getElementById('video').innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/G6xbQDmFyWk?autoplay=1" title="FermentCUBE video" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
-  });
   // Slowly scroll the phone screenshot once, so visitors see there is more
   const ph = document.getElementById('phoneScroll');
   let started = false;
