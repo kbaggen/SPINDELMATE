@@ -337,13 +337,19 @@
     <p class="sub">Plug in the board with a USB data cable, open this page in <b>Chrome or Edge</b> on a computer, and press the button for your board. Nothing to download.</p>
     <div class="grid g2" style="align-items:start">
       <div class="card">
-        <h3>M5Stack ATOM S3R LCD, ATOM S3 Lite and ESP32-S3 DevKitC <span class="tag y">recommended</span></h3>
+        <h3>M5Stack ATOM S3R LCD and ATOM S3 Lite <span class="tag y">recommended</span></h3>
         <p>ESP32-S3. The vibration version (S3R LCD, also the S3 LCD) and the sound version (S3 Lite).</p>
         <esp-web-install-button manifest="manifest-atoms3.json"></esp-web-install-button>
         <details>
           <summary>Default pins: AtomS3 / AtomS3 Lite</summary>
           <a href="img/pins-atoms3.png" target="_blank" rel="noopener"><img src="img/pins-atoms3.png" alt="Default pins for the AtomS3 and AtomS3 Lite" loading="lazy"></a>
         </details>
+        <p class="note" style="margin-top:14px">If no port shows up: hold the button on the side of the ATOM for 2 seconds, until the LED lights green, then press Connect again.</p>
+        <p class="note" style="margin-top:10px">Prefer a Windows installer? An <code>.exe</code> install file is also available under <a href="https://github.com/kbaggen/FermentCUBE/releases">Releases</a>.</p>
+      </div>
+      <div class="card">
+        <h3>Other ESP32 boards</h3>
+        <p>Other boards. The older builds (ATOM Lite 2020, ATOM Matrix, DevKit V1, D1 Mini) work, but are not supported in the longer run.</p>
         <details>
           <summary>ESP32-S3 DevKitC-1 (no screen)</summary>
           <esp-web-install-button manifest="manifest-s3devkit.json"></esp-web-install-button>
@@ -356,12 +362,6 @@
           </ul>
           <p class="note">A board with no screen: the RGB LED on the board blinks amber on each bubble. Not tested on every board yet, so check the pins printed on your own board.</p>
         </details>
-        <p class="note" style="margin-top:14px">If no port shows up: hold the button on the side of the ATOM for 2 seconds, until the LED lights green, then press Connect again.</p>
-        <p class="note" style="margin-top:10px">Prefer a Windows installer? An <code>.exe</code> install file is also available under <a href="https://github.com/kbaggen/FermentCUBE/releases">Releases</a>.</p>
-      </div>
-      <div class="card">
-        <h3>Other ESP32 boards <span class="tag">legacy</span></h3>
-        <p>Older builds. They work, but are not supported in the longer run.</p>
         <details>
           <summary>M5Stack ATOM Lite (2020) and ATOM Matrix</summary>
           <esp-web-install-button manifest="manifest-atom.json"></esp-web-install-button>
