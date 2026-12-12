@@ -198,20 +198,39 @@
 <section id="example">
   <div class="wrap split">
     <div>
-      <div class="kicker">A real batch</div>
-      <h2>A fermentation logged by FermentCUBE</h2>
-      <p>Gravity (red) and temperature (blue) from the hydrometer, and bubbles per minute (green) from the logger, all in Brewfather. The dotted line is the fermentation plan: 20 °C, then 22 °C, then a cold crash to 4 °C, held by the smart plug.</p>
+      <div class="kicker">Use case 1: with a RAPT Pill</div>
+      <h2>Bubble logging and a RAPT Pill</h2>
+      <p>Gravity (red) and temperature (blue) from the RAPT Pill, and bubbles per minute (green) from the logger, all in Brewfather. The dotted line is the fermentation plan: 20 °C, then 22 °C, then a cold crash to 4 °C, held by the smart plug.</p>
       <p><a class="btn primary" href="https://share.brewfather.app/rhadnVuxhFxjFZ">See the live batch in Brewfather</a></p>
     </div>
     <div>
-      <button type="button" class="zoomable" onclick="openTL()" aria-label="Enlarge the batch 131 timelapse">
+      <button type="button" class="zoomable" onclick="openTL('')" aria-label="Enlarge the batch 131 timelapse">
         <video class="shot" style="background:#1e1e1e;display:block;width:100%;height:auto" src="img/batch131-brewfather-timelapse.mp4" poster="img/batch131-brewfather-timelapse.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
         <span class="zoomhint">⤢ Click to enlarge</span>
       </button>
       <p class="note" style="margin-top:8px">Graph from Brewfather, logged with FermentCUBE.</p>
-      <div id="tl-box" class="lightbox" onclick="closeTL(event)" role="dialog" aria-modal="true" aria-label="Batch 131 timelapse" hidden>
-        <button type="button" class="lb-close" onclick="closeTL()" aria-label="Close">×</button>
+      <div id="tl-box" class="lightbox" onclick="closeTL(event,'')" role="dialog" aria-modal="true" aria-label="Batch 131 timelapse" hidden>
+        <button type="button" class="lb-close" onclick="closeTL(null,'')" aria-label="Close">×</button>
         <video id="tl-big" src="img/batch131-brewfather-timelapse.mp4" poster="img/batch131-brewfather-timelapse.jpg" muted loop playsinline controls preload="none"></video>
+      </div>
+    </div>
+  </div>
+  <div class="wrap split" style="margin-top:56px">
+    <div>
+      <div class="kicker">Use case 2: bubbles and temperature only</div>
+      <h2>Just the logger and a temperature probe</h2>
+      <p>No hydrometer needed. The logger counts the bubbles (green) and reads the wort temperature (blue) with a DS18B20 probe, and sends both to Brewfather. The dotted line is the fermentation plan: 18 °C, then 20 °C, then 22 °C.</p>
+      <p><a class="btn primary" href="https://web.brewfather.app/share/tQFuLfb1LPtYbw">See the live batch in Brewfather</a></p>
+    </div>
+    <div>
+      <button type="button" class="zoomable" onclick="openTL('2')" aria-label="Enlarge the batch 44 timelapse">
+        <video class="shot" style="background:#000;display:block;width:100%;height:auto" src="img/batch44-brewfather-timelapse.mp4" poster="img/batch44-brewfather-timelapse.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
+        <span class="zoomhint">⤢ Click to enlarge</span>
+      </button>
+      <p class="note" style="margin-top:8px">Graph from Brewfather, logged with FermentCUBE.</p>
+      <div id="tl-box2" class="lightbox" onclick="closeTL(event,'2')" role="dialog" aria-modal="true" aria-label="Batch 44 timelapse" hidden>
+        <button type="button" class="lb-close" onclick="closeTL(null,'2')" aria-label="Close">×</button>
+        <video id="tl-big2" src="img/batch44-brewfather-timelapse.mp4" poster="img/batch44-brewfather-timelapse.jpg" muted loop playsinline controls preload="none"></video>
       </div>
     </div>
   </div>
@@ -504,9 +523,9 @@
   }, { threshold: .6 }).observe(ph);
 </script>
 <script>
-  function openTL(){var b=document.getElementById('tl-box'),v=document.getElementById('tl-big');b.hidden=false;document.body.style.overflow='hidden';v.currentTime=0;v.play().catch(function(){});b.querySelector('.lb-close').focus();}
-  function closeTL(e){if(e&&e.target.tagName==='VIDEO')return;var b=document.getElementById('tl-box');b.hidden=true;document.getElementById('tl-big').pause();document.body.style.overflow='';}
-  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!document.getElementById('tl-box').hidden)closeTL();});
+  function openTL(n){var b=document.getElementById('tl-box'+n),v=document.getElementById('tl-big'+n);b.hidden=false;document.body.style.overflow='hidden';v.currentTime=0;v.play().catch(function(){});b.querySelector('.lb-close').focus();}
+  function closeTL(e,n){if(e&&e.target.tagName==='VIDEO')return;var b=document.getElementById('tl-box'+n);b.hidden=true;document.getElementById('tl-big'+n).pause();document.body.style.overflow='';}
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){['','2'].forEach(function(n){if(!document.getElementById('tl-box'+n).hidden)closeTL(null,n);});}});
 </script>
 </body>
 </html>
