@@ -66,6 +66,11 @@
   .icon { width: 44px; height: 44px; border-radius: 12px; background: var(--yellow); color: #111; display: grid; place-items: center; font-size: 1.35rem; margin-bottom: 12px; }
 
   .split { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+  .swap { position: relative; aspect-ratio: 5 / 4; background: #f8f8f8; }
+  .swap img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; animation: swapfade 10s ease-in-out infinite; }
+  .swap img + img { animation-delay: -5s; }
+  @keyframes swapfade { 0%, 40% { opacity: 1; } 50%, 90% { opacity: 0; } 100% { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .swap img { animation: none; } .swap img + img { display: none; } }
   .shot { border-radius: var(--radius); border: 1px solid var(--line); overflow: hidden; background: #fff; }
   .flow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 8px 0 26px; }
   .flow .step { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; font-weight: 600; }
@@ -275,7 +280,7 @@
       </div>
     </div>
 
-    <div class="split" style="margin-top:40px; align-items:start">
+    <div style="margin-top:40px">
       <div>
         <h3>Parts list</h3>
         <ul>
@@ -295,10 +300,6 @@
           <tr><td>M5Stack Sticks (S3 based)</td><td>ESP32-S3</td><td>yes</td><td>expected to work, needs its own pin mapping</td></tr>
         </table></div>
         <p class="note" style="margin-top:14px">Older builds (Wemos D1 Mini, ESP32 DevKit V1, M5Stack ATOM Lite 2020 and Matrix) can still be installed from the <a href="#install">Install</a> section, but are legacy and not supported in the longer run.</p>
-      </div>
-      <div class="card" style="text-align:center">
-        <img src="img/real-logger.jpg" alt="A real FermentCUBE logger on an airlock, showing B:29, T:4.1 and G:1.008" loading="lazy" style="max-height:520px; margin:0 auto">
-        <p style="margin-top:10px">A real logger at work: 29 bubbles/min, 4.1 °C and SG 1.008.</p>
       </div>
     </div>
 
@@ -333,7 +334,10 @@
     <p class="sub">Two boxes, one for each version. Both are a 28 × 28 mm tower that holds the ATOM near the top, with an arm out to a cap that sits on the airlock. The FermentCUBE logo is raised 0.6 mm on both sides.</p>
     <div class="grid g2">
       <div class="card">
-        <img class="shot" src="img/box-vibration.png" alt="The FermentCUBE vibration box with the raised logo on its side" loading="lazy" style="margin-bottom:14px">
+        <div class="swap shot" style="margin-bottom:14px">
+          <img src="img/box-vibration.png" alt="The FermentCUBE vibration box with the raised logo on its side" loading="lazy">
+          <img src="img/real-logger-clean.jpg" alt="A real FermentCUBE vibration logger on an airlock" loading="lazy">
+        </div>
         <h3>Vibration box <span class="tag y">AtomS3R LCD</span></h3>
         <p>The AtomS3R lies on rails at the top, so the screen is visible. A brace holds the box to a small cap that slips over the airlock, so the IMU feels every bubble. The USB-C cable goes in through the port window.</p>
         <div class="dl">
