@@ -92,8 +92,6 @@
   .phone img { width: 100%; }
   .phone-cap { text-align: center; color: var(--muted); font-size: .88rem; margin-top: 10px; }
 
-  .boards .card .zoomable { width: 100%; }
-  .boards .card .zoomable video { margin-bottom: 12px; }
   .boards .card video { height: 150px; width: 100%; object-fit: contain; margin-bottom: 12px; border-radius: 6px; background: #1a1a1a; }
   .boards .card img { height: 150px; width: 100%; object-fit: contain; margin-bottom: 12px; }
   .tag { display: inline-block; font-size: .72rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; padding: 2px 8px; border-radius: 6px; background: var(--soft); border: 1px solid var(--line); color: var(--muted); margin-left: 6px; vertical-align: middle; }
@@ -271,26 +269,12 @@
     <p class="sub">Both use an M5Stack ATOM with an ESP32-S3. Everything else is optional, so you can start small and add sensors later.</p>
     <div class="grid g2 boards">
       <div class="card">
-        <button type="button" class="zoomable" onclick="openTL('v')" aria-label="Enlarge the vibration version video">
-          <video src="img/fermentcube-vibration.mp4" autoplay loop muted playsinline preload="metadata" aria-hidden="true"></video>
-          <span class="zoomhint">⤢ Click to enlarge</span>
-        </button>
-        <div id="tl-boxv" class="lightbox" onclick="closeTL(event,'v')" role="dialog" aria-modal="true" aria-label="Vibration version on the airlock" hidden>
-          <button type="button" class="lb-close" onclick="closeTL(null,'v')" aria-label="Close">×</button>
-          <video id="tl-bigv" src="img/fermentcube-vibration.mp4" muted loop playsinline controls preload="none"></video>
-        </div>
+        <video src="img/fermentcube-vibration.mp4" autoplay loop muted playsinline preload="metadata" aria-label="Vibration version on the airlock"></video>
         <h3>Vibration version <span class="tag y">AtomS3R LCD</span></h3>
         <p>The built-in IMU feels every bubble through the airlock. The screen shows the bubbles. Also works on the AtomS3 LCD <span class="tag">EOL</span>.</p>
       </div>
       <div class="card">
-        <button type="button" class="zoomable" onclick="openTL('s')" aria-label="Enlarge the sound version video">
-          <video src="img/fermentcube-sound.mp4" autoplay loop muted playsinline preload="metadata" aria-hidden="true"></video>
-          <span class="zoomhint">⤢ Click to enlarge</span>
-        </button>
-        <div id="tl-boxs" class="lightbox" onclick="closeTL(event,'s')" role="dialog" aria-modal="true" aria-label="Sound version on the airlock" hidden>
-          <button type="button" class="lb-close" onclick="closeTL(null,'s')" aria-label="Close">×</button>
-          <video id="tl-bigs" src="img/fermentcube-sound.mp4" muted loop playsinline controls preload="none"></video>
-        </div>
+        <video src="img/fermentcube-sound.mp4" autoplay loop muted playsinline preload="metadata" aria-label="Sound version on the airlock"></video>
         <h3>Sound version <span class="tag y">AtomS3 Lite</span></h3>
         <p>A small LM393 microphone sensor listens to the airlock. A balloon keeps moisture off it, and a strip of tape keeps the fragile mic steady.</p>
       </div>
@@ -610,7 +594,7 @@
 <script>
   function openTL(n){var b=document.getElementById('tl-box'+n),v=document.getElementById('tl-big'+n);b.hidden=false;document.body.style.overflow='hidden';v.currentTime=0;v.play().catch(function(){});b.querySelector('.lb-close').focus();}
   function closeTL(e,n){if(e&&e.target.tagName==='VIDEO')return;var b=document.getElementById('tl-box'+n);b.hidden=true;document.getElementById('tl-big'+n).pause();document.body.style.overflow='';}
-  document.addEventListener('keydown',function(e){if(e.key==='Escape'){['','2','3','v','s'].forEach(function(n){if(!document.getElementById('tl-box'+n).hidden)closeTL(null,n);});}});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){['','2','3'].forEach(function(n){if(!document.getElementById('tl-box'+n).hidden)closeTL(null,n);});}});
 </script>
 </body>
 </html>
