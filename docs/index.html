@@ -140,6 +140,7 @@
       <a href="#setup">Setup</a>
       <a href="#gui">Web interface</a>
       <a href="#plugs">Smart plugs</a>
+      <a href="#faq">FAQ</a>
       <a class="gh" href="https://github.com/kbaggen/FermentCUBE">GitHub</a>
     </nav>
   </div>
@@ -487,6 +488,56 @@
       <div class="card"><h3>Tasmota</h3><p>Martin Jerry Mini Smart Plug · Athom Tasmota EU Plug V2, and very likely other Tasmota plugs</p></div>
       <div class="card"><h3>More</h3><p>See <a href="https://github.com/kbaggen/SPINDELMATE/wiki/Temperature-Control-by-WiFI-Smart-Plug">Temperature control by WiFi smart plug</a> on the wiki.</p></div>
     </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="kicker">FAQ</div>
+    <h2>Questions and answers</h2>
+    <p class="sub">The pages from the <a href="https://github.com/kbaggen/FermentCUBE/wiki">wiki</a>, in short. Open a question to read the answer.</p>
+
+    <details>
+      <summary>How do I build the pressure sensor?</summary>
+      <p>The pressure sensor is optional. It measures the pressure in the fermenter, for example when you ferment under pressure, and the logger sends it to Brewfather as PSI.</p>
+      <p><b>Pressure sensor</b> (choose one). Enter the two values under <i>Pressure sensor</i> on the settings page (<i>Baseline volt</i> and <i>PSI factor</i>).</p>
+      <div style="overflow-x:auto"><table>
+        <thead><tr><th>Sensor</th><th>Baseline volt</th><th>PSI factor</th></tr></thead>
+        <tbody>
+          <tr><td><a href="https://www.aliexpress.com/item/33024503463.html">DC 5V, G1/4, 0&ndash;1.2 MPa / 174 PSI</a></td><td>0.72</td><td>27</td></tr>
+          <tr><td><a href="https://www.aliexpress.com/item/1005005510454084.html">TDC5, G1/4, 5V, 0&ndash;0.5 MPa / 72 PSI</a></td><td>0.68</td><td>11</td></tr>
+        </tbody>
+      </table></div>
+      <p><b>Tubing and fittings</b> (choose the 8 mm or the 6.5 mm build):</p>
+      <ul>
+        <li><b>8 mm tubing:</b> a <a href="https://www.aliexpress.com/item/1005002318054453.html">plastic joiner, 8 mm (5/16&quot;) OD x 6 mm ID x 50 mm long</a>, and a <a href="https://www.aliexpress.com/item/4000957267998.html">connector hose fitting</a> that is exactly <b>PCF8-02</b>.</li>
+        <li><b>6.5 mm tubing:</b> a 6.5 mm tube (most reverse osmosis water tubing fits, and so do the tubes from KegLand plastic OXYBAR kegs), and a <a href="https://www.aliexpress.com/item/4000957267998.html">connector hose fitting</a> that is exactly <b>PCF6-02</b>.</li>
+      </ul>
+      <p><b>Also needed</b>, for either build: a Duotight T-junction and a Duotight CO2 regulator (6.5 mm or 8 mm, to match your tubing), and Teflon tape.</p>
+      <p>The assembly is straightforward. Tighten everything securely, and use Teflon tape on the threads to help seal them. On the AtomS3 the pressure sensor goes on pin G2 by default, for example through a Grove connector.</p>
+      <p class="note"><b>Note:</b> the pressure sensor needs a <b>5 V</b> power supply to measure correctly. Do not power it from 3.3 V. It should not be used with higher than 35 PSI. See the <a href="https://github.com/kbaggen/FermentCUBE/wiki/Pressure-sensor">wiki page</a> for a picture.</p>
+    </details>
+
+    <details>
+      <summary>How do I connect an iSPINDEL?</summary>
+      <p>FermentCUBE makes its own Wi-Fi network called <i>iSPINDEL AP xxxxx</i>, so the iSPINDEL can send its readings straight to it.</p>
+      <ol>
+        <li><b>Find the iSPINDEL chip ID.</b> Join the iSPINDEL's own access point and press <i>Information</i>. The number shown as <i>Chip ID</i> must be entered under <i>eHydrometer repeating</i> on your FermentCUBE settings page. That tells FermentCUBE to look for an iSPINDEL.</li>
+        <li><b>Point the iSPINDEL at FermentCUBE.</b> In the iSPINDEL setup, use the <i>iSPINDEL AP xxxxx</i> network as its Wi-Fi, with an empty password. It should send by <b>HTTP</b> on port <b>8080</b> and use <b>/</b> as the path. The unit of temperature must be <b>Celsius</b>.</li>
+      </ol>
+      <p class="note">More on the <a href="https://github.com/kbaggen/FermentCUBE/wiki/iSPINDEL-support-for-FermentCUBE">wiki page</a>.</p>
+    </details>
+
+    <details>
+      <summary>How do I get a more precise gravity with a polynomial?</summary>
+      <p>You can get a higher precision by following a brew and taking gravity (SG) samples with a hydrometer all the way through. Compare them with the gravity the RAPT Pill reports, and turn the data into a better polynomial. For example, a 3rd degree polynomial may fit better than a 2nd degree one, judged by the R value.</p>
+      <p>Enter the polynomial under <i>eHydrometer repeating</i> on the settings page. It can be up to 200 characters, and is written like this:</p>
+      <p><code>225.59 * sg * sg * sg - 691.88 * sg * sg + 708.17 * sg - 240.88</code></p>
+      <p>A simple correction works the same way. <code>1*sg+0.003</code> adds 3 points to the gravity.</p>
+      <p class="note">The wiki page has the picture of the data and a spreadsheet that fits the polynomial: <a href="https://github.com/kbaggen/FermentCUBE/wiki/Using-Polynomial-to-archive-higher-SG-precision">Using a polynomial to get a higher SG precision</a>.</p>
+    </details>
+
+    <p class="note" style="margin-top:20px">Looking for something else? Open the full <a href="https://github.com/kbaggen/FermentCUBE/wiki">wiki</a>.</p>
   </div>
 </section>
 
